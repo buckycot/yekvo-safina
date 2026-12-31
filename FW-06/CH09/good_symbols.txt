@@ -1,0 +1,17 @@
+00000400 A STACK_SIZE
+80000000 T _start
+8000005c T hang
+80000060 t mock_ready
+80000094 T done
+80000098 T main
+8000013c A __data_source
+80010000 B __bss_start
+80010000 b calls
+80010000 D __data_end
+80010000 D __data_start
+80010004 b ready_at
+80010008 B r_ok
+80010018 B r_calls
+80010028 B __bss_end
+80011c00 A __stack_bottom
+80012000 B __stack_top

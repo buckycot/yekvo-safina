@@ -1,0 +1,5 @@
+good.elf, off_by_one.elf, repaired.elf: build PASS (-march=rv32i -mabi=ilp32)
+   text	   data	    bss	    dec	    hex	filename
+    316	      0	     40	    356	    164	good.elf
+    316	      0	     40	    356	    164	off_by_one.elf
+    316	      0	     40	    356	    164	repaired.elf

@@ -1,0 +1,25 @@
+RAM pattern before start: 0xa5
+0x00001000 in ?? ()
+Restoring binary file ram_a5.bin into memory (0x80010000 to 0x80012000)
+Breakpoint 1 at 0x80000094: file wait.c, line 14.
+
+Breakpoint 1, done () at wait.c:14
+14	__attribute__((noinline)) void done(void) { for (;;) { __asm__ volatile(""); } }
+ok0=1
+calls0=1
+ok1=1
+calls1=3
+ok2=0
+calls2=4
+ok3=0
+calls3=4
+memory dump of RAM
+0x80010000 <calls>:	0x00000004	0x00000000	0x00000001	0x00000001
+0x80010010 <r_ok+8>:	0x00000000	0x00000000	0x00000001	0x00000003
+0x80010020 <r_calls+8>:	0x00000004	0x00000004	0xa5a5a5a5	0xa5a5a5a5
+0x80010030:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+0x80010040:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+0x80010050:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+qemu-system-riscv32: QEMU: Terminated via GDBstub
+off_by_one.gdb:17: Error in sourced command file:
+Remote communication error.  Target disconnected: error while writing: Broken pipe.
