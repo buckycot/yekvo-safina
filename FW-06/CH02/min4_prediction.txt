@@ -1,0 +1,16 @@
+Target: min4(int a, int b, int c, int d) on RV32I (ILP32), -O0 and -O2.
+Pseudocode:
+  m = a
+  if b < m: m = b
+  if c < m: m = c
+  if d < m: m = d
+  return m
+Predicted instruction categories (-M no-aliases,numeric):
+  - Memory (lw/sw): present in -O0 frame/spill; minimal or absent in -O2.
+  - Arithmetic/logic (addi, sub, xor, and, slt): used for stack frame, compares, or branchless select.
+  - Branch/jump (blt/bge/bne/beq, jalr): 3 comparisons/branches (or branchless sequence) + jalr return.
+Unknowns (OPEN):
+  1) Compiler lowering choice: branching vs branchless (slt + bit ops) and whether inlined at caller.
+  2) Frame & leaf ABI details: exact frame bytes and callee-saved usage per optimization level.
+  3) CPI and EduRV-32 clock frequency: execution time cannot be computed yet (OPEN).
+Evidence level: MODEL (prediction before build).

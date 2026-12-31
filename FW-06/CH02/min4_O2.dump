@@ -1,0 +1,22 @@
+
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH02/min4_O2.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <min4>:
+   0:	00050793          	addi	x15,x10,0
+   4:	00c6d463          	bge	x13,x12,c <.L2>
+   8:	00068613          	addi	x12,x13,0
+
+0000000c <.L2>:
+   c:	00c5d463          	bge	x11,x12,14 <.L3>
+  10:	00058613          	addi	x12,x11,0
+
+00000014 <.L3>:
+  14:	00060513          	addi	x10,x12,0
+  18:	00c7d463          	bge	x15,x12,20 <.L4>
+  1c:	00078513          	addi	x10,x15,0
+
+00000020 <.L4>:
+  20:	00008067          	jalr	x0,0(x1)

@@ -1,0 +1,16 @@
+
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH03/mul_rv32i.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <mul_pair>:
+   0:	ff010113          	addi	sp,sp,-16
+   4:	00112623          	sw	ra,12(sp)
+   8:	00000097          	auipc	ra,0x0
+			8: R_RISCV_CALL_PLT	__mulsi3
+			8: R_RISCV_RELAX	*ABS*
+   c:	000080e7          	jalr	ra # 8 <mul_pair+0x8>
+  10:	00c12083          	lw	ra,12(sp)
+  14:	01010113          	addi	sp,sp,16
+  18:	00008067          	ret

@@ -1,0 +1,334 @@
+{
+  "wbs_id": "SAFINA-D01",
+  "status": "OPEN",
+  "source_commit": "",
+  "commands": [
+    "riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32",
+    "qemu-system-riscv32 -machine virt",
+    "iverilog / vvp"
+  ],
+  "environment": "Google Colab; GCC 13.2.0, ld 2.42, QEMU 8.2.2, Icarus 12.0",
+  "prediction": "Recorded before run: smoke test result=42 (CH00-CH04 toolchain), CH02 min4 uses 3 signed compares. CH00 fault: pin stays 0 while q rises (written in the same cell as the run).",
+  "actual": "QEMU virt (MODEL): $1 = 42, pc = 0x80000010, sp = 0x80001490. min4: 3x bge. pin fault: q=1, pin=0. ABI fault: s1 0 -> 0xdead, repaired.",
+  "failure_or_limit": "Ready for review is pending: not committed to repo. CH01 startup trace and Build 1 blocked (no EduRV-32 RTL/model). QEMU is MODEL only.",
+  "artifacts": [
+    {
+      "path": "FW-06/CH00/exercises.md",
+      "sha256": "f1eaa1fb5ac9af295f47fe6d857f1195e3cebd632a7538c06f0b1ddf51fe045b"
+    },
+    {
+      "path": "FW-06/CH00/faulty.trace",
+      "sha256": "814cd644944d8b5b4821e92900b54fc475aea214086a49395bba12904a6dcd96"
+    },
+    {
+      "path": "FW-06/CH00/faulty_prediction.txt",
+      "sha256": "23347d7188efae623c67bb9eb1ee44be30e1cc8e262276074959182ecc09d678"
+    },
+    {
+      "path": "FW-06/CH00/nominal.trace",
+      "sha256": "963cec8d18b4ac4b2984cc2915fa80b08122c0e2e68f0e31ad2f3af452c3e821"
+    },
+    {
+      "path": "FW-06/CH00/pin.v",
+      "sha256": "4a442a4467170722298325610c44e0fa283191adcf9f0badb0ddb058a118c541"
+    },
+    {
+      "path": "FW-06/CH00/pin.vvp",
+      "sha256": "fc9f30ea3600bc2a8120cd235d87fddf485058b91d62a853caa63469e930d54c"
+    },
+    {
+      "path": "FW-06/CH00/pin_fault.v",
+      "sha256": "f98ff94cf73047f81a482011029fb60439aec6baa72a24014582400741d0a5e4"
+    },
+    {
+      "path": "FW-06/CH00/pin_fault.vvp",
+      "sha256": "d8db27a813b5c1fd61d5c7a69d167a36a81a7c5f6a8adde8b151fccf0b38805b"
+    },
+    {
+      "path": "FW-06/CH00/prediction_table.md",
+      "sha256": "d2a3b23cf6d2178b9926d378b119de42bfacec63910f5aa45ecba7aafc382fb8"
+    },
+    {
+      "path": "FW-06/CH00/repaired.trace",
+      "sha256": "963cec8d18b4ac4b2984cc2915fa80b08122c0e2e68f0e31ad2f3af452c3e821"
+    },
+    {
+      "path": "FW-06/CH00/signal_trace.md",
+      "sha256": "26741e5768eaecf643ab30d846e61659a8d32da2614b84e4e1d81ae0de8f48cf"
+    },
+    {
+      "path": "FW-06/CH01/exercises.md",
+      "sha256": "f59e6626abf0debe47839cdb2ee1590a2df1e9d32328807a4f3016b6d0c494b7"
+    },
+    {
+      "path": "FW-06/CH01/startup_prediction_table.md",
+      "sha256": "b2bb70f3cd9c6d3a2cc3559f028f2e8d417380cfec13ca2ac8029d082d9b2f51"
+    },
+    {
+      "path": "FW-06/CH01/trace_analysis.md",
+      "sha256": "c8acc676e58f0fc7dd687d3deb3a58b8177f675499d6e1ef0faff96e56d13052"
+    },
+    {
+      "path": "FW-06/CH02/exercises.md",
+      "sha256": "3f3c049eeebbdb096fb397edc423b1a970f45b669f94fbd45d795cc9acddca63"
+    },
+    {
+      "path": "FW-06/CH02/machine_model_card.md",
+      "sha256": "3ae79b2341ae13438d631739fbcf2cba79daf85b47361cae43b99ab55f810726"
+    },
+    {
+      "path": "FW-06/CH02/min4.c",
+      "sha256": "dd52a4fabb9ef3836f41413e6b029ffea5abb26008e0ed46381f6042132b39b7"
+    },
+    {
+      "path": "FW-06/CH02/min4_O0.dump",
+      "sha256": "b1df6666de41257c0498e5f13e270d0205889a886883ec52bb840dc44f8cb173"
+    },
+    {
+      "path": "FW-06/CH02/min4_O0.o",
+      "sha256": "751a1c249c196435b7895cfbddd35281e128d3658630a02890a52fbcc2c6c97c"
+    },
+    {
+      "path": "FW-06/CH02/min4_O2.dump",
+      "sha256": "7dbb5ec6081e00498d514671f43bea4a93040dff18bec48fbfed828b09299283"
+    },
+    {
+      "path": "FW-06/CH02/min4_O2.o",
+      "sha256": "13fc7be94abd79ac9f44ea4d3f364cb573fa66bcb0f31649336c163e9dcc9f04"
+    },
+    {
+      "path": "FW-06/CH02/min4_prediction.txt",
+      "sha256": "dbda478ef3fa36de283e7a745071a03c4f629f179cc47dc599f8d93c2cc2bd52"
+    },
+    {
+      "path": "FW-06/CH02/min4_result.md",
+      "sha256": "90296ab47578b210ce2ef39dc0d52d8d83424f9714cef5be9e86a9842a2a70ab"
+    },
+    {
+      "path": "FW-06/CH02/one.S",
+      "sha256": "769135deecbada3c00f34f25695ca63106df44a0961fc1a2388f89ce0b0fb4e2"
+    },
+    {
+      "path": "FW-06/CH02/one.o",
+      "sha256": "abe87635918e802ba9c966456e6d3b032e231bb56ad5049b86187141bdf0d63e"
+    },
+    {
+      "path": "FW-06/CH02/one_objdump.txt",
+      "sha256": "55eb65dc22de8615995dd8dfa9b0da5d7f1eab9ee928f6c2721325799dc18215"
+    },
+    {
+      "path": "FW-06/CH02/one_x5.S",
+      "sha256": "0f589ee4fb1de513d1497afa77744464d2694a2c098a7a2b51cde0b907b86d68"
+    },
+    {
+      "path": "FW-06/CH02/one_x5.o",
+      "sha256": "2f83ad1d49357077ded4dfee8a5ec2bf7523c496a18190cb26a81e82440ce213"
+    },
+    {
+      "path": "FW-06/CH02/one_x5_objdump.txt",
+      "sha256": "4eefc96b88d6979483e5bd5c07f5b5e61d2b5a5a9f050dbbcb97803e62effbcf"
+    },
+    {
+      "path": "FW-06/CH03/challenge.md",
+      "sha256": "78b7a7f1979b138cc19314c813904c6bc63c4b10eee8a0954e842c7b236bf32f"
+    },
+    {
+      "path": "FW-06/CH03/exercises.md",
+      "sha256": "0ab5c07562552a3e76eba789016d459fa18aa0457670df28f49840e4229acae5"
+    },
+    {
+      "path": "FW-06/CH03/f.c",
+      "sha256": "ce51bc53d4bc88d4ff803cdbd5203051a9a7e10fb09b2ce7811facdca174cbb2"
+    },
+    {
+      "path": "FW-06/CH03/f_O0.dump",
+      "sha256": "28b50c3b908f07d6073f4e20620e9cfdd08bd354f18b22f713c15f4fbb55c893"
+    },
+    {
+      "path": "FW-06/CH03/f_O0.o",
+      "sha256": "56dae8a2dfa875143567e12d5ff0abeaae1b26980291482e287c95bc11690224"
+    },
+    {
+      "path": "FW-06/CH03/f_O2.dump",
+      "sha256": "4846abf0e24dd139f00ea7e4fe13e08cbbc6673c52e9092efe6af51ccaff0ebd"
+    },
+    {
+      "path": "FW-06/CH03/f_O2.o",
+      "sha256": "087c8e5c7639021682784cacf589cbfb2f1dabf479be0834d7d94f8a5f9dc07b"
+    },
+    {
+      "path": "FW-06/CH03/f_rv32i_O1.dump",
+      "sha256": "0cd16d834615271f8a9616a99142e406244e836cf9373b8871ce958275201f24"
+    },
+    {
+      "path": "FW-06/CH03/f_rv32i_O1.o",
+      "sha256": "e5a64e531aba8979fda90973e19c9398032fbfed75b9029690ee03b89bc6c1af"
+    },
+    {
+      "path": "FW-06/CH03/f_rv32im.dump",
+      "sha256": "616ac042fa147a0125d84ece36ce491b284c5c98ef5f6f4845db9daa58654ac2"
+    },
+    {
+      "path": "FW-06/CH03/f_rv32im.o",
+      "sha256": "c7b9fc916aff4d4c84efc23535e34d0c3105326de0c51b8e5dfa6ab2819d6e6a"
+    },
+    {
+      "path": "FW-06/CH03/host.o",
+      "sha256": "f2a03d080c6f385eb0ca2254cf257ba22499b224227e58ce8d457d2d98492734"
+    },
+    {
+      "path": "FW-06/CH03/host_readelf.txt",
+      "sha256": "22ac8c0bc73a940364bfd6d43d55df3f94d18a57f4f20a87d00a51cc6687c7b3"
+    },
+    {
+      "path": "FW-06/CH03/mul_rv32i.dump",
+      "sha256": "08c61e2d4131e9d491fc2a23ae2ceda4dead7f8c622c1af5632f3301563554c4"
+    },
+    {
+      "path": "FW-06/CH03/mul_rv32i.o",
+      "sha256": "6dd201310e8a45f55621694de75ea54f93d155862239cfae0a7d75b25179589d"
+    },
+    {
+      "path": "FW-06/CH03/mul_rv32im.dump",
+      "sha256": "7951486896d1c0725d1f71832839316aa4d45d0834963807d2fc16f859c34342"
+    },
+    {
+      "path": "FW-06/CH03/mul_rv32im.o",
+      "sha256": "2324319c4d234990b75374f45fcc16e8f0d5d39f970a915b607fb6b1931fbcec"
+    },
+    {
+      "path": "FW-06/CH03/mul_test.c",
+      "sha256": "2fb0ef3a45d96b14548d5fd5c55405875ffdcc6f589c5781ed55684a07b8c991"
+    },
+    {
+      "path": "FW-06/CH03/notes.md",
+      "sha256": "2013f1999d4d550ef7fc02d744da3aac310ac7c938b64b8c9a498f1c2a3e573e"
+    },
+    {
+      "path": "FW-06/CH03/readelf_S.txt",
+      "sha256": "349c6d2ec1201e04a31bc31047f594a99e790d2c8d80e62ce883ccd457b49e63"
+    },
+    {
+      "path": "FW-06/CH03/readelf_h.txt",
+      "sha256": "40d1b664b359bd0041db7c0483106f4f718d8b194402a04ff7baf88309f6a62c"
+    },
+    {
+      "path": "FW-06/CH04/abi_broken.dump",
+      "sha256": "a9c43a345db47a023838b41c6c65a2136a5fca710be628692db2b8ed0a46d5e0"
+    },
+    {
+      "path": "FW-06/CH04/abi_broken.elf",
+      "sha256": "bfad619daab3c8a6e88983725b9cf12d49373a138859a3f3f198dce47451c386"
+    },
+    {
+      "path": "FW-06/CH04/abi_fixed.dump",
+      "sha256": "f7d9b5f50bf45fe1f48ec166ed25bcbe70dc2a9bc0094b4a0e1f4ab3a3fdd179"
+    },
+    {
+      "path": "FW-06/CH04/abi_fixed.elf",
+      "sha256": "b520ed7ea4e0040680d72db898494fbe3e6fdf8fb180b7083343658542ba6b13"
+    },
+    {
+      "path": "FW-06/CH04/abi_main.c",
+      "sha256": "fa216b178f04a6ad12296b2a33b6dde6c9af4824c95abd2087b434658c07b805"
+    },
+    {
+      "path": "FW-06/CH04/exercises.md",
+      "sha256": "1f43d0cf4751b9fcef548e421adb3beaa7697aeee53a8d1bdd294fbb710ecd96"
+    },
+    {
+      "path": "FW-06/CH04/gdb_abi_broken.txt",
+      "sha256": "714301ee3edfc0a358ddfcb393999c31afcc010be19e521a0283a8f1353f098e"
+    },
+    {
+      "path": "FW-06/CH04/gdb_abi_fixed.txt",
+      "sha256": "aa0d0a5c23523bead4fe6727da6ef5c668f12bb80fda584683da047f9cf9bb30"
+    },
+    {
+      "path": "FW-06/CH04/helper_broken.S",
+      "sha256": "358cc51f1efa7525a5e8c8bf20b77fc6dc853a309af5f40f29adad94279505a6"
+    },
+    {
+      "path": "FW-06/CH04/helper_fixed.S",
+      "sha256": "f27ae34ef451c52a971d0045d06c54d7706cc4defd5e3c219f11e6b631c26b64"
+    },
+    {
+      "path": "FW-06/CH04/run_abi.gdb",
+      "sha256": "47b919108a37c2d2245bdc87b7e309215ec69b3476f504f0eb51338f8840803a"
+    },
+    {
+      "path": "FW-06/evidence/demo.c",
+      "sha256": "67e6ccd3b75805e1256082d6f42e981775d68452bb269e5534019f7aed614942"
+    },
+    {
+      "path": "FW-06/evidence/demo.elf",
+      "sha256": "a5dfef242ca7e1312d95efefe5a233b700ad17fbd0d8ec61869c104a8b3672e1"
+    },
+    {
+      "path": "FW-06/evidence/demo_objdump.txt",
+      "sha256": "cb7e7b8c0fcd1e20c463000e1420098db89717bc178dd065e6a13324d9b3a64c"
+    },
+    {
+      "path": "FW-06/evidence/demo_readelf.txt",
+      "sha256": "c7c396bbe968d6e6db76baddc07c23b7751d247225936296a6afedcdcb571822"
+    },
+    {
+      "path": "FW-06/evidence/gdb_smoke.txt",
+      "sha256": "352322b3147b26cd7753b91f357b16ee0d31435b3d1fb9a890269ddc11c9a30f"
+    },
+    {
+      "path": "FW-06/evidence/run.gdb",
+      "sha256": "8024db1b1ac496d9d45e9299596cf87f5f20d8301b5d775a409d453504f372ea"
+    },
+    {
+      "path": "FW-06/evidence/smoke_prediction.txt",
+      "sha256": "5aabcc13ab7ef5371efcad317eeeb8cc8143bd8df6c7358da4a62e5730913514"
+    },
+    {
+      "path": "FW-06/evidence/start.S",
+      "sha256": "a3468cc4bb3600fc6db0edf025b433fabea5718b82573922b5034c028242d7c2"
+    },
+    {
+      "path": "FW-06/evidence/versions.txt",
+      "sha256": "64c4a088537e83015f85ebb0862d3288f2a33bb86550ffb13ed2078081243063"
+    },
+    {
+      "path": "FW-06/final/gate_checklist.md",
+      "sha256": "862f4e9c3ac4f6d6d65c53c033320350d7ef0d2379055dde2bbd8460263420a9"
+    },
+    {
+      "path": "FW-06/final/summary.md",
+      "sha256": "d9dc4127e4375247a07a6e73df37a278ce4de859a2b59e3c2bedbb74f20aa325"
+    },
+    {
+      "path": "FW-06/requirements/open_items.md",
+      "sha256": "48ed2c002cf3d0bdf0f223f62c4eb47dbe48130f4c19b6b934614c2e278239fa"
+    },
+    {
+      "path": "evidence/safina/day-01/index.md",
+      "sha256": "e5734b437f73deb3754cae5e83a9f0d47761e4cea6f4ddc8626534fc983d1e2e"
+    },
+    {
+      "path": "FW-06/CH01/startup_toy.v",
+      "sha256": "a1589d5c23eccaa89612e576fe79ad99e835cdbf78ba686168c3a3ebd02036cc"
+    },
+    {
+      "path": "FW-06/CH01/startup_prediction.txt",
+      "sha256": "cb89081b4e02f4be5946c1b33e3d4a3bb30d9ec88d86e212dc60b715376be993"
+    },
+    {
+      "path": "FW-06/CH01/startup_nominal.trace",
+      "sha256": "741a3342acb61cc242bf847aae8d7f6cc691a0a0ed9f7f9782c029171b0a922d"
+    },
+    {
+      "path": "FW-06/CH01/startup_fault.trace",
+      "sha256": "2ec57075ee4feea4b6bebc7ab46374f7653d7f1810e4bcf2024564e53c70263b"
+    },
+    {
+      "path": "FW-06/CH01/startup_repaired.trace",
+      "sha256": "741a3342acb61cc242bf847aae8d7f6cc691a0a0ed9f7f9782c029171b0a922d"
+    }
+  ],
+  "reviewer": "",
+  "assessment_status": "NOT_APPLICABLE"
+}

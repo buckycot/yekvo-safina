@@ -1,0 +1,42 @@
+
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH04/abi_fixed.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+80000000 <_start>:
+80000000:	00001117          	auipc	sp,0x1
+80000004:	48010113          	addi	sp,sp,1152 # 80001480 <__BSS_END__>
+80000008:	00000097          	auipc	ra,0x0
+8000000c:	00c080e7          	jalr	12(ra) # 80000014 <main>
+
+80000010 <hang>:
+80000010:	0000006f          	j	80000010 <hang>
+
+80000014 <main>:
+80000014:	ff010113          	addi	sp,sp,-16
+80000018:	00112623          	sw	ra,12(sp)
+8000001c:	00812423          	sw	s0,8(sp)
+80000020:	01010413          	addi	s0,sp,16
+80000024:	02900513          	li	a0,41
+80000028:	00000097          	auipc	ra,0x0
+8000002c:	02c080e7          	jalr	44(ra) # 80000054 <helper_add1>
+80000030:	00050713          	mv	a4,a0
+80000034:	800017b7          	lui	a5,0x80001
+80000038:	06e7aa23          	sw	a4,116(a5) # 80001074 <__DATA_BEGIN__>
+8000003c:	00000793          	li	a5,0
+80000040:	00078513          	mv	a0,a5
+80000044:	00c12083          	lw	ra,12(sp)
+80000048:	00812403          	lw	s0,8(sp)
+8000004c:	01010113          	addi	sp,sp,16
+80000050:	00008067          	ret
+
+80000054 <helper_add1>:
+80000054:	ff010113          	addi	sp,sp,-16
+80000058:	00912023          	sw	s1,0(sp)
+8000005c:	0000e4b7          	lui	s1,0xe
+80000060:	ead48493          	addi	s1,s1,-339 # dead <_start-0x7fff2153>
+80000064:	00150513          	addi	a0,a0,1
+80000068:	00012483          	lw	s1,0(sp)
+8000006c:	01010113          	addi	sp,sp,16
+80000070:	00008067          	ret

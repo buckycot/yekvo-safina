@@ -1,0 +1,15 @@
+The target architecture is set to "riscv:rv32".
+0x00001000 in ?? ()
+Breakpoint 1 at 0x80000054: file /content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH04/helper_fixed.S, line 4.
+Breakpoint 2 at 0x80000010: file /content/drive/MyDrive/MAGANGHUBLEN/FW-06/evidence/start.S, line 7.
+BEFORE_CALL
+s1             0x0	0
+sp             0x80001470	0x80001470
+ra             0x80000030	0x80000030 <main+28>
+AFTER_CALL
+s1             0x0	0
+sp             0x80001480	0x80001480
+ra             0x80000010	0x80000010 <hang>
+$1 = 42
+Kill the program being debugged? (y or n) [answered Y; input not from terminal]
+[Inferior 1 (process 1) killed]

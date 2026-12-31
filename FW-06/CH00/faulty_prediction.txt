@@ -1,0 +1,4 @@
+Defect injected: wrapper forces pin = 1'b0 (stuck-at-0 at wrapper output).
+Prediction: core.q still transitions to 1 after posedge clk with we=1, d=1,
+first divergence occurs at wrapper.pin (stays 0 instead of following q).
+Evidence level: MODEL

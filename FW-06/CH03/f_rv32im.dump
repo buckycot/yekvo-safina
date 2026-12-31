@@ -1,0 +1,18 @@
+
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH03/f_rv32im.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <f>:
+   0:	00050793          	mv	a5,a0
+   4:	00450713          	addi	a4,a0,4
+   8:	00000513          	li	a0,0
+
+0000000c <.L2>:
+   c:	00b7c6b3          	xor	a3,a5,a1
+  10:	00d50533          	add	a0,a0,a3
+  14:	00178793          	addi	a5,a5,1
+  18:	fee79ae3          	bne	a5,a4,c <.L2>
+			18: R_RISCV_BRANCH	.L2
+  1c:	00008067          	ret

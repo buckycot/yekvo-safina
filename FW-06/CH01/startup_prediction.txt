@@ -1,0 +1,4 @@
+TOY MODEL prediction (written before the simulation run below).
+Nominal: while rst_ni=0, pc=00000000 and a0=0. After release, the word at 0 (02a00513) is fetched; next pc=00000004, a0=42, then pc holds.
+Defect RESET_PC=00000004: first divergence is the pc value during reset; 02a00513 is never fetched and a0 stays 0.
+Repair: restore RESET_PC=00000000; trace must match nominal.

@@ -1,0 +1,8 @@
+
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH02/one_x5.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00c582b3          	add	x5,x11,x12

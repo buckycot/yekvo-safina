@@ -1,0 +1,42 @@
+
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH02/min4_O0.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <min4>:
+   0:	fd010113          	addi	x2,x2,-48
+   4:	02812623          	sw	x8,44(x2)
+   8:	03010413          	addi	x8,x2,48
+   c:	fca42e23          	sw	x10,-36(x8)
+  10:	fcb42c23          	sw	x11,-40(x8)
+  14:	fcc42a23          	sw	x12,-44(x8)
+  18:	fcd42823          	sw	x13,-48(x8)
+  1c:	fdc42783          	lw	x15,-36(x8)
+  20:	fef42623          	sw	x15,-20(x8)
+  24:	fd842703          	lw	x14,-40(x8)
+  28:	fec42783          	lw	x15,-20(x8)
+  2c:	00f75663          	bge	x14,x15,38 <.L2>
+  30:	fd842783          	lw	x15,-40(x8)
+  34:	fef42623          	sw	x15,-20(x8)
+
+00000038 <.L2>:
+  38:	fd442703          	lw	x14,-44(x8)
+  3c:	fec42783          	lw	x15,-20(x8)
+  40:	00f75663          	bge	x14,x15,4c <.L3>
+  44:	fd442783          	lw	x15,-44(x8)
+  48:	fef42623          	sw	x15,-20(x8)
+
+0000004c <.L3>:
+  4c:	fd042703          	lw	x14,-48(x8)
+  50:	fec42783          	lw	x15,-20(x8)
+  54:	00f75663          	bge	x14,x15,60 <.L4>
+  58:	fd042783          	lw	x15,-48(x8)
+  5c:	fef42623          	sw	x15,-20(x8)
+
+00000060 <.L4>:
+  60:	fec42783          	lw	x15,-20(x8)
+  64:	00078513          	addi	x10,x15,0
+  68:	02c12403          	lw	x8,44(x2)
+  6c:	03010113          	addi	x2,x2,48
+  70:	00008067          	jalr	x0,0(x1)

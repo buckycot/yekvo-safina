@@ -1,0 +1,6 @@
+t=0 rst_n=0 we=0 d=0 q=0 pin=0
+t=12 rst_n=1 we=0 d=0 q=0 pin=0
+t=22 rst_n=1 we=1 d=1 q=0 pin=0
+t=25 rst_n=1 we=1 d=1 q=1 pin=0
+t=32 rst_n=1 we=0 d=0 q=1 pin=0
+/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH00/pin_fault.v:18: $finish called at 52 (1s)

@@ -1,0 +1,6 @@
+t=10 rst_ni=0 pc=00000004 instr=0000006f a0=0
+t=20 rst_ni=1 pc=00000004 instr=0000006f a0=0
+t=30 rst_ni=1 pc=00000004 instr=0000006f a0=0
+t=40 rst_ni=1 pc=00000004 instr=0000006f a0=0
+t=50 rst_ni=1 pc=00000004 instr=0000006f a0=0
+/content/drive/MyDrive/MAGANGHUBLEN/YEKVO_SAFINA/FW-06/CH01/startup_toy.v:21: $finish called at 50 (1ns)

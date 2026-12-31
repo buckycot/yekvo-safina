@@ -1,0 +1,4 @@
+ELF header: ELF32, little-endian, RISC-V.
+objdump: _start sets sp to stack_top, calls main, hang loops to itself.
+GDB: result prints $1 = 42.
+Evidence level: MODEL (QEMU generic virt, not EduRV-32).
