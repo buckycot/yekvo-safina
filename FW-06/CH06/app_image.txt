@@ -1,0 +1,3 @@
+app.bin 260 B, loads at 0x80000000
+first word 17210100 = first instruction at _start
+offset 0x100 bytes 03000000 = load copy of gain (3, little-endian)

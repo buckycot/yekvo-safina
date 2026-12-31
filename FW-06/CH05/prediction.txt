@@ -1,0 +1,8 @@
+Expected values derived from the sources. Not a blind prediction: the script was trial-run before this run.
+object       lifetime   mutable   section   runtime RAM
+weighted()   program    no        .text     none
+gain_table   static     no        .rodata   none
+gain         static     yes       .data     4 B, needs initial value 3
+samples[16]  static     yes       .bss      64 B, must be zero
+local        automatic  yes       register or stack
+Overlap test: STACK_SIZE=8192 leaves no room for static data, so the link must fail.

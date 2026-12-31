@@ -1,0 +1,22 @@
+RAM pattern before start: 0xa5
+0x00001000 in ?? ()
+Restoring binary file ram_a5.bin into memory (0x80010000 to 0x80012000)
+Breakpoint 1 at 0x80000094: file app.c, line 18.
+
+Breakpoint 1, main () at app.c:18
+18	int main(void) {
+gain=3
+first=2779096485
+last=2779096485
+seen=3
+sp=2147557376
+memory dump of RAM
+0x80010000 <gain>:	0x00000003	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+0x80010010 <samples+12>:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+0x80010020 <samples+28>:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+0x80010030 <samples+44>:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+0x80010040 <samples+60>:	0xa5a5a5a5	0xa5a5a5a5	0x00000003	0xa5a5a5a5
+0x80010050:	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5	0xa5a5a5a5
+qemu-system-riscv32: QEMU: Terminated via GDBstub
+skip_bss_a5.gdb:14: Error in sourced command file:
+Remote communication error.  Target disconnected: error while writing: Broken pipe.

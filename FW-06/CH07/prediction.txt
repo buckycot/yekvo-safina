@@ -1,0 +1,4 @@
+Expected values derived from the sources. Not a blind prediction: the script was trial-run before this run. RAM pre-filled with 0xA5; observed at entry to main.
+Correct startup : gain=3, samples[0]=0, samples[15]=0, helper_seen=3, sp=0x80012000
+SHORT_BSS       : the last word of .bss (symbol tail) keeps the pattern.
+SKIP_DATA       : gain holds 0xA5A5A5A5 (2779096485) instead of 3.

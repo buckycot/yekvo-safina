@@ -1,0 +1,4 @@
+Expected values derived from the sources. Not a blind prediction: the script was trial-run before this run.
+.text starts at 0x80000000 with _start first. .data VMA is in RAM and LMA in ROM.
+Changing NSAMPLES 16 -> 32 adds 64 B to .bss, so the RAM margin drops by 64 B.
+Defect (link_nokeep.ld, app.o first): _start is no longer at the ROM origin.

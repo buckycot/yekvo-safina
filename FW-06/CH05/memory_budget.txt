@@ -1,0 +1,10 @@
+owner RAM(MODEL) [0x80010000, 0x80012000)
+data      [0x80010000, 0x80010004) 4 B  (artifact)
+bss       [0x80010004, 0x80010050) 76 B  (artifact)
+reserved  [0x80011000, 0x80011100) 256 B  (assumed bound)
+heap      [0x80011100, 0x80011500) 1024 B  (assumed bound)
+stack     [0x80011c00, 0x80012000) 1024 B  (assumed bound)
+
+nominal check : PASS
+heap +4 KiB   : ['heap outside owner', 'heap overlaps stack']
+repaired      : PASS

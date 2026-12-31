@@ -1,0 +1,121 @@
+
+There are no discarded input sections
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+ROM              0x80000000         0x00004000         xr
+RAM              0x80010000         0x00002000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD start.o
+LOAD app.o
+                0x00000400                        STACK_SIZE = DEFINED (STACK_SIZE)?STACK_SIZE:0x400
+
+.text           0x80000000      0x100
+ *(.text.start)
+ .text.start    0x80000000       0x74 start.o
+                0x80000000                _start
+                0x80000070                hang
+ *(.text*)
+ .text          0x80000074        0x0 start.o
+ .text          0x80000074       0x7c app.o
+                0x80000074                read_gain
+                0x80000080                weighted
+                0x800000b4                main
+ *(.rodata*)
+ .rodata        0x800000f0       0x10 app.o
+                0x800000f0                gain_table
+                0x80000100                        . = ALIGN (0x4)
+
+.rela.dyn       0x80000100        0x0
+ .rela.text.start
+                0x80000100        0x0 start.o
+
+.data           0x80010000        0x4 load address 0x80000100
+                0x80010000                        . = ALIGN (0x4)
+                0x80010000                        __data_start = .
+ *(.data*)
+ .data          0x80010000        0x0 start.o
+ .data          0x80010000        0x4 app.o
+                0x80010000                gain
+                0x80010004                        . = ALIGN (0x4)
+                0x80010004                        __data_end = .
+                0x80000100                        __data_source = LOADADDR (.data)
+
+.bss            0x80010004       0x4c load address 0x80000104
+                0x80010004                        . = ALIGN (0x4)
+                0x80010004                        __bss_start = .
+ *(.bss*)
+ .bss           0x80010004        0x0 start.o
+ .bss           0x80010004       0x48 app.o
+                0x80010004                samples
+                0x80010044                result
+                0x80010048                helper_seen
+ *(COMMON)
+ *(.sbss.tail)
+ .sbss.tail     0x8001004c        0x4 app.o
+                0x8001004c                tail
+                0x80010050                        . = ALIGN (0x4)
+                0x80010050                        __bss_end = .
+                0x80012000                        __stack_top = (ORIGIN (RAM) + LENGTH (RAM))
+                0x80011c00                        __stack_bottom = (__stack_top - STACK_SIZE)
+                0x00000001                        ASSERT ((__bss_end <= __stack_bottom), static data overlaps the stack reservation)
+OUTPUT(repaired.elf elf32-littleriscv)
+
+.riscv.attributes
+                0x00000000       0x1c
+ .riscv.attributes
+                0x00000000       0x1a start.o
+ .riscv.attributes
+                0x0000001a       0x1c app.o
+
+.comment        0x00000000       0x22
+ .comment       0x00000000       0x22 app.o
+                                 0x23 (size before relaxing)
+
+.debug_line     0x00000000      0x201
+ .debug_line    0x00000000       0xc2 start.o
+ .debug_line    0x000000c2      0x13f app.o
+
+.debug_line_str
+                0x00000000       0x4a
+ .debug_line_str
+                0x00000000       0x4a start.o
+                                 0x44 (size before relaxing)
+ .debug_line_str
+                0x0000004a       0x8a app.o
+
+.debug_info     0x00000000      0x17d
+ .debug_info    0x00000000       0x24 start.o
+ .debug_info    0x00000024      0x159 app.o
+
+.debug_abbrev   0x00000000       0xef
+ .debug_abbrev  0x00000000       0x14 start.o
+ .debug_abbrev  0x00000014       0xdb app.o
+
+.debug_aranges  0x00000000       0x40
+ .debug_aranges
+                0x00000000       0x20 start.o
+ .debug_aranges
+                0x00000020       0x20 app.o
+
+.debug_str      0x00000000      0x13d
+ .debug_str     0x00000000      0x13d start.o
+                                 0x50 (size before relaxing)
+ .debug_str     0x0000013d       0xff app.o
+
+.debug_loclists
+                0x00000000       0x38
+ .debug_loclists
+                0x00000000       0x38 app.o
+
+.debug_rnglists
+                0x00000000       0x13
+ .debug_rnglists
+                0x00000000       0x13 app.o
+
+.debug_frame    0x00000000       0x50
+ .debug_frame   0x00000000       0x50 app.o

@@ -1,0 +1,4 @@
+capacity 8192 B
+NSAMPLES=16: used 1104 B, margin 7088 B
+NSAMPLES=32: used 1168 B, margin 7024 B
+difference 64 B (predicted 64)

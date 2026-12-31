@@ -1,0 +1,224 @@
+0x00001000 in ?? ()
+Restoring binary file ram_a5.bin into memory (0x80010000 to 0x80012000)
+Breakpoint 1 at 0x80000000: file start.S, line 4.
+
+Breakpoint 1, _start () at start.S:4
+4	  la   sp, __stack_top
+=> 0x80000000 <_start>:	auipc	sp,0x12
+0x80000004 in _start () at start.S:4
+4	  la   sp, __stack_top
+=> 0x80000004 <_start+4>:	mv	sp,sp
+10	  la   t0, __data_source
+=> 0x80000008 <_start+8>:	auipc	t0,0x0
+0x8000000c	10	  la   t0, __data_source
+=> 0x8000000c <_start+12>:	addi	t0,t0,248
+11	  la   t1, __data_start
+=> 0x80000010 <_start+16>:	auipc	t1,0x10
+0x80000014	11	  la   t1, __data_start
+=> 0x80000014 <_start+20>:	addi	t1,t1,-16
+12	  la   t2, __data_end
+=> 0x80000018 <_start+24>:	auipc	t2,0x10
+0x8000001c	12	  la   t2, __data_end
+=> 0x8000001c <_start+28>:	addi	t2,t2,-20
+13	1:bgeu t1, t2, 2f
+=> 0x80000020 <_start+32>:	bgeu	t1,t2,0x80000038 <_start+56>
+14	  lw   t3, 0(t0)
+=> 0x80000024 <_start+36>:	lw	t3,0(t0)
+15	  sw   t3, 0(t1)
+=> 0x80000028 <_start+40>:	sw	t3,0(t1)
+16	  addi t0, t0, 4
+=> 0x8000002c <_start+44>:	addi	t0,t0,4
+17	  addi t1, t1, 4
+=> 0x80000030 <_start+48>:	addi	t1,t1,4
+18	  j    1b
+=> 0x80000034 <_start+52>:	j	0x80000020 <_start+32>
+13	1:bgeu t1, t2, 2f
+=> 0x80000020 <_start+32>:	bgeu	t1,t2,0x80000038 <_start+56>
+22	  la   t0, __bss_start
+=> 0x80000038 <_start+56>:	auipc	t0,0x10
+0x8000003c	22	  la   t0, __bss_start
+=> 0x8000003c <_start+60>:	addi	t0,t0,-52
+23	  la   t1, __bss_end
+=> 0x80000040 <_start+64>:	auipc	t1,0x10
+0x80000044	23	  la   t1, __bss_end
+=> 0x80000044 <_start+68>:	addi	t1,t1,16
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+28	  sw   zero, 0(t0)
+=> 0x8000004c <_start+76>:	sw	zero,0(t0)
+29	  addi t0, t0, 4
+=> 0x80000050 <_start+80>:	addi	t0,t0,4
+30	  j    3b
+=> 0x80000054 <_start+84>:	j	0x80000048 <_start+72>
+27	3:bgeu t0, t1, 4f
+=> 0x80000048 <_start+72>:	bgeu	t0,t1,0x80000058 <_start+88>
+34	  call read_gain
+=> 0x80000058 <_start+88>:	jal	0x80000074 <read_gain>
+read_gain () at app.c:10
+10	unsigned read_gain(void) { return gain; }
+=> 0x80000074 <read_gain>:	lui	a5,0x80010
+0x80000078	10	unsigned read_gain(void) { return gain; }
+=> 0x80000078 <read_gain+4>:	lw	a0,0(a5)
+0x8000007c	10	unsigned read_gain(void) { return gain; }
+=> 0x8000007c <read_gain+8>:	ret
+_start () at start.S:35
+35	  mv   s1, a0
+=> 0x8000005c <_start+92>:	mv	s1,a0
+37	  la   t0, helper_seen
+=> 0x80000060 <_start+96>:	auipc	t0,0x10
+0x80000064	37	  la   t0, helper_seen
+=> 0x80000064 <_start+100>:	addi	t0,t0,-24
+38	  sw   s1, 0(t0)
+=> 0x80000068 <_start+104>:	sw	s1,0(t0)
+39	  call main
+=> 0x8000006c <_start+108>:	jal	0x800000b4 <main>
+main () at app.c:18
+18	int main(void) {
+=> 0x800000b4 <main>:	addi	sp,sp,-16
+qemu-system-riscv32: QEMU: Terminated via GDBstub
+trace.gdb:12: Error in sourced command file:
+Remote communication error.  Target disconnected: error while writing: Broken pipe.

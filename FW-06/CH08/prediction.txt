@@ -1,0 +1,4 @@
+Expected values derived from the sources. Not a blind prediction: the script was trial-run before this run. RAM pre-filled with 0xA5 and with 0x5A.
+Correct startup : gain=3, samples zero, helper_seen=3 for both patterns.
+SKIP_BSS        : samples[0] and samples[15] hold the pattern of the run.
+EARLY_HELPER    : helper reads gain before the copy, so helper_seen holds the pattern, while gain itself is 3 at main.
