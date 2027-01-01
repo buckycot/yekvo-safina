@@ -1,0 +1,629 @@
+{
+  "wbs_id": "SAFINA-D03",
+  "status": "OPEN",
+  "source_commit": "",
+  "commands": [
+    "(cd FW-06/CH10 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH10/link.ld ../CH10/start.S ../CH10/test.c ../CH10/mc.c -lgcc -o nominal.elf)",
+    "(cd FW-06/CH10 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel nominal.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_WIDTH -T ../CH10/link.ld ../CH10/start.S ../CH10/test.c ../CH10/mc.c -lgcc -o fault_width.elf)",
+    "(cd FW-06/CH10 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_width.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_DUP -T ../CH10/link.ld ../CH10/start.S ../CH10/test.c ../CH10/mc.c -lgcc -o fault_dup.elf)",
+    "(cd FW-06/CH10 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_dup.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH10/link.ld ../CH10/start.S ../CH10/test.c ../CH10/mc.c -lgcc -o repaired.elf)",
+    "(cd FW-06/CH10 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel repaired.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -c mc.c -o component.o)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-objdump -dr component.o)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-size component.o)",
+    "(cd FW-06/CH10 && riscv64-unknown-elf-readelf -h nominal.elf)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH11/link.ld ../CH11/start.S ../CH11/test.c ../CH11/reg.c -lgcc -o nominal.elf)",
+    "(cd FW-06/CH11 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel nominal.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_NEIGHBOR -T ../CH11/link.ld ../CH11/start.S ../CH11/test.c ../CH11/reg.c -lgcc -o fault_neighbor.elf)",
+    "(cd FW-06/CH11 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_neighbor.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_DUP -T ../CH11/link.ld ../CH11/start.S ../CH11/test.c ../CH11/reg.c -lgcc -o fault_dup.elf)",
+    "(cd FW-06/CH11 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_dup.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_RANGE -T ../CH11/link.ld ../CH11/start.S ../CH11/test.c ../CH11/reg.c -lgcc -o fault_range.elf)",
+    "(cd FW-06/CH11 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_range.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH11/link.ld ../CH11/start.S ../CH11/test.c ../CH11/reg.c -lgcc -o repaired.elf)",
+    "(cd FW-06/CH11 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel repaired.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH11/link.ld ../CH11/start.S ../CH10/test.c ../CH10/mc.c -lgcc -o regression_ch10.elf)",
+    "(cd FW-06/CH11 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel regression_ch10.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -c reg.c -o component.o)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-objdump -dr component.o)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-size component.o)",
+    "(cd FW-06/CH11 && riscv64-unknown-elf-readelf -h nominal.elf)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH12/link.ld ../CH12/start.S ../CH12/test.c ../CH12/uart.c -lgcc -o nominal.elf)",
+    "(cd FW-06/CH12 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel nominal.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_PREMATURE -T ../CH12/link.ld ../CH12/start.S ../CH12/test.c ../CH12/uart.c -lgcc -o fault_premature.elf)",
+    "(cd FW-06/CH12 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_premature.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH12/link.ld ../CH12/start.S ../CH12/test.c ../CH12/uart.c -lgcc -o repaired.elf)",
+    "(cd FW-06/CH12 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel repaired.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH12/link.ld ../CH12/start.S ../CH11/test.c ../CH11/reg.c -lgcc -o regression_ch11.elf)",
+    "(cd FW-06/CH12 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel regression_ch11.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -c uart.c -o component.o)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-objdump -dr component.o)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-size component.o)",
+    "(cd FW-06/CH12 && riscv64-unknown-elf-readelf -h nominal.elf)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH13/link.ld ../CH13/start.S ../CH13/test.c ../CH13/tsend.c -lgcc -o nominal.elf)",
+    "(cd FW-06/CH13 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel nominal.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_SUBMIT_FIRST -T ../CH13/link.ld ../CH13/start.S ../CH13/test.c ../CH13/tsend.c -lgcc -o fault_submit_first.elf)",
+    "(cd FW-06/CH13 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_submit_first.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_TEAR -T ../CH13/link.ld ../CH13/start.S ../CH13/test.c ../CH13/tsend.c -lgcc -o fault_tear.elf)",
+    "(cd FW-06/CH13 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_tear.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH13/link.ld ../CH13/start.S ../CH13/test.c ../CH13/tsend.c -lgcc -o repaired.elf)",
+    "(cd FW-06/CH13 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel repaired.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH13/link.ld ../CH13/start.S ../CH12/test.c ../CH12/uart.c -lgcc -o regression_ch12.elf)",
+    "(cd FW-06/CH13 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel regression_ch12.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -c tsend.c -o component.o)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-objdump -dr component.o)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-size component.o)",
+    "(cd FW-06/CH13 && riscv64-unknown-elf-readelf -h nominal.elf)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -T ../CH14/link.ld ../CH14/start.S ../CH14/test.c ../CH14/irq.c -lgcc -o nominal.elf)",
+    "(cd FW-06/CH14 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel nominal.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DFAULT_NO_COMPLETE -T ../CH14/link.ld ../CH14/start.S ../CH14/test.c ../CH14/irq.c -lgcc -o fault_no_complete.elf)",
+    "(cd FW-06/CH14 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_no_complete.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -T ../CH14/link.ld ../CH14/start.S ../CH14/test.c ../CH14/irq.c -lgcc -o repaired.elf)",
+    "(cd FW-06/CH14 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel repaired.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH14/link.ld ../CH14/start.S ../CH13/test.c ../CH13/tsend.c -lgcc -o regression_ch13.elf)",
+    "(cd FW-06/CH14 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel regression_ch13.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -c irq.c -o component.o)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-objdump -dr component.o)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-size component.o)",
+    "(cd FW-06/CH14 && riscv64-unknown-elf-readelf -h nominal.elf)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH15/link.ld ../CH15/start.S ../CH15/test.c ../CH15/drv.c -lgcc -o nominal.elf)",
+    "(cd FW-06/CH15 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel nominal.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_RMW -T ../CH15/link.ld ../CH15/start.S ../CH15/test.c ../CH15/drv.c -lgcc -o fault_rmw.elf)",
+    "(cd FW-06/CH15 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_rmw.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -DFAULT_ORDER -T ../CH15/link.ld ../CH15/start.S ../CH15/test.c ../CH15/drv.c -lgcc -o fault_order.elf)",
+    "(cd FW-06/CH15 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel fault_order.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH15/link.ld ../CH15/start.S ../CH15/test.c ../CH15/drv.c -lgcc -o repaired.elf)",
+    "(cd FW-06/CH15 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel repaired.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -DTRACE -T ../CH15/link.ld ../CH15/start.S ../CH13/test.c ../CH13/tsend.c -lgcc -o regression_ch13.elf)",
+    "(cd FW-06/CH15 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel regression_ch13.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -T ../CH15/link.ld ../CH15/start.S ../CH14/test.c ../CH14/irq.c -lgcc -o regression_ch14.elf)",
+    "(cd FW-06/CH15 && timeout 10 qemu-system-riscv32 -M virt -bios none -kernel regression_ch14.elf -display none -serial stdio -monitor none)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -msmall-data-limit=0 -fno-tree-loop-distribute-patterns -O1 -g -c drv.c -o component.o)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-objdump -dr component.o)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-size component.o)",
+    "(cd FW-06/CH15 && riscv64-unknown-elf-readelf -h nominal.elf)"
+  ],
+  "environment": "riscv64-unknown-elf-gcc (13.2.0-11ubuntu1+12) 13.2.0 | GNU ld (2.42-1ubuntu1+6) 2.42 | QEMU emulator version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20)",
+  "prediction": "See FW-06/CH10..CH15/prediction.txt",
+  "actual": "Width, count, target, sequence, ordering, tearing, completion and W1C defects observed and repaired in models on QEMU virt.",
+  "failure_or_limit": "Ready for review. MODEL only; no EduRV-32 RTL, register map, clock or interrupt evidence. Trap entry not tested.",
+  "artifacts": [
+    {
+      "path": "FW-06/CH10/common.h",
+      "sha256": "d40326ba8ed604e783e147018a411c8daa72d2b0997d08057101e2fc4c4e397b"
+    },
+    {
+      "path": "FW-06/CH10/component.o",
+      "sha256": "6a5a806bb7f6f2e5f42062a1517b7271c0ed9f8f032ce1d2082a263dd8ac2d38"
+    },
+    {
+      "path": "FW-06/CH10/component_disasm.txt",
+      "sha256": "130256b21d23c54cd0374141acd782dc4242734b284efa60f68b6a7ec1ca777a"
+    },
+    {
+      "path": "FW-06/CH10/component_size.txt",
+      "sha256": "bd812341a12b6a24aa3e70997bbebecccb003caab0e840e2a849ae4efde399f8"
+    },
+    {
+      "path": "FW-06/CH10/exercises.md",
+      "sha256": "8f2e735553cfd1d4b849fd2ee56ea70f53a40027f7f427df237fa89c787831ef"
+    },
+    {
+      "path": "FW-06/CH10/fault_dup.elf",
+      "sha256": "617230e675d46c47e4df69f9504b8a7d705c81b1a38ed3b8fe3fb778cdb0da7b"
+    },
+    {
+      "path": "FW-06/CH10/fault_dup.log",
+      "sha256": "ac21448c22533a3a2588180080a9c06aff3b5fb441152e5f551b72b7294b2716"
+    },
+    {
+      "path": "FW-06/CH10/fault_width.elf",
+      "sha256": "9ffd4bd1292741d22fe373ceb1a9a09a488aee4e9f60545544bfb783f4eaaf82"
+    },
+    {
+      "path": "FW-06/CH10/fault_width.log",
+      "sha256": "edde8bd79e5d6277aaee3d95994d9169fb16e796314db756c167d5d58ab74d52"
+    },
+    {
+      "path": "FW-06/CH10/link.ld",
+      "sha256": "ad72309915c2fc12326fe979415b656038bf58873976f51c1603bd3d11796f96"
+    },
+    {
+      "path": "FW-06/CH10/mc.c",
+      "sha256": "dec3fffd5aec0b479cbd4a9d8eda4feb2849cdfe7bfa59aa6083cce3185d89bd"
+    },
+    {
+      "path": "FW-06/CH10/mc.h",
+      "sha256": "b6191c93ada5d5b801b77bf4af2ae4a19edf29853c9b8553f1dbe683fe9bcdf4"
+    },
+    {
+      "path": "FW-06/CH10/mmio.h",
+      "sha256": "48e0e9d270a592a34e4ccfa7a5412e461bc12252b779d1aa948569612706e0f8"
+    },
+    {
+      "path": "FW-06/CH10/nominal.elf",
+      "sha256": "1db46066c63f6f71b1f3143b77866706352a6d259ba57781d9d8adeaea263149"
+    },
+    {
+      "path": "FW-06/CH10/nominal.log",
+      "sha256": "29c63ea918cd53e94a1a48b70b0a7245b63281982827ff89e29e9d887f0d8c41"
+    },
+    {
+      "path": "FW-06/CH10/nominal_header.txt",
+      "sha256": "1bef9aa911dd599c5da55c2169feff8d9b46743d3a4fe35df9de136bf6a9edc5"
+    },
+    {
+      "path": "FW-06/CH10/observer.h",
+      "sha256": "5c15da9410da9af0cc98bb1093a2fa05b8919082d829548da620b80a19a28681"
+    },
+    {
+      "path": "FW-06/CH10/prediction.txt",
+      "sha256": "2be456e56fa48fdc8b20bb2599ec7a3b5ab2820ecaf2e44b0579b8d651d37d19"
+    },
+    {
+      "path": "FW-06/CH10/repaired.elf",
+      "sha256": "98161930dd01b45d85ddf72b80bb94b3104c748085d9c24f388f5ec9494371a5"
+    },
+    {
+      "path": "FW-06/CH10/repaired.log",
+      "sha256": "29c63ea918cd53e94a1a48b70b0a7245b63281982827ff89e29e9d887f0d8c41"
+    },
+    {
+      "path": "FW-06/CH10/start.S",
+      "sha256": "eff89c48f8dbc09442c8d8775326d0965db39cb59776f2f1316bfd3afc74551d"
+    },
+    {
+      "path": "FW-06/CH10/test.c",
+      "sha256": "f2dc55f0ffd5c2b314c5625ece21b079ff666b9c89c03696a19b94992803cb7f"
+    },
+    {
+      "path": "FW-06/CH11/component.o",
+      "sha256": "11baff7330a1579ed0a38dcda1cd6bfdea3723be32676009632949be3cbc3032"
+    },
+    {
+      "path": "FW-06/CH11/component_disasm.txt",
+      "sha256": "1368dd1f44592bcb992fd94f66872ac5cd2b1f73ad2380b966b86a0fde352ca4"
+    },
+    {
+      "path": "FW-06/CH11/component_size.txt",
+      "sha256": "280086d1fa269eeec9517185cffdbc9f8e853a959ab5e015286ddbd351bb4465"
+    },
+    {
+      "path": "FW-06/CH11/exercises.md",
+      "sha256": "9b7f8c87fdf5d83ac30787440b9a65f64b642b6ee820208697495388b2b59cfe"
+    },
+    {
+      "path": "FW-06/CH11/fault_dup.elf",
+      "sha256": "ae730a0ee8035a0bf5425fefda7f357e5b11c1abe14f95599a8133677dd91870"
+    },
+    {
+      "path": "FW-06/CH11/fault_dup.log",
+      "sha256": "f18db44d658c05868e9c75049ab590029524d19fd3e9b38e9ef34f4ae46c422b"
+    },
+    {
+      "path": "FW-06/CH11/fault_neighbor.elf",
+      "sha256": "a9e51e72ffab852d878a084f4a0a1c18317d3117729e7fe6f767d983eff71e66"
+    },
+    {
+      "path": "FW-06/CH11/fault_neighbor.log",
+      "sha256": "7b474ce058d49f19e78525ba28f3dfe23faa31853755299337163008391f5326"
+    },
+    {
+      "path": "FW-06/CH11/fault_range.elf",
+      "sha256": "60f485d3c215dbeaf97656d485b3ceaad14db559a436773d64ce28dc6dad5178"
+    },
+    {
+      "path": "FW-06/CH11/fault_range.log",
+      "sha256": "c868306244b2d219ad7db54e1ba609e1ff8a01cd3f022ebc5cb36c47af2932db"
+    },
+    {
+      "path": "FW-06/CH11/link.ld",
+      "sha256": "ad72309915c2fc12326fe979415b656038bf58873976f51c1603bd3d11796f96"
+    },
+    {
+      "path": "FW-06/CH11/nominal.elf",
+      "sha256": "a551cc3b2d46043a1dd51a86d001ff7ae9ff537dd06fe60b99740d62c07b7f89"
+    },
+    {
+      "path": "FW-06/CH11/nominal.log",
+      "sha256": "88e09c0ed8c85b0c89843adf74a7eaec03ebf1d6881a88bb54996725cf24aeea"
+    },
+    {
+      "path": "FW-06/CH11/nominal_header.txt",
+      "sha256": "79d1c388475046fd0eb9f7883fb720715c2a1c3d8c72ddc594bfd192c4218411"
+    },
+    {
+      "path": "FW-06/CH11/prediction.txt",
+      "sha256": "181bc3059b8898b499a55ebb632776dfc05aa0627fc0af972883029617592de4"
+    },
+    {
+      "path": "FW-06/CH11/reg.c",
+      "sha256": "86cf6ebb5d812fd1cf10fe4b021fbcb78c5951f4a121fae12ece8e4d25558920"
+    },
+    {
+      "path": "FW-06/CH11/reg.h",
+      "sha256": "ee6ba68f8a5270b591602e9b44e201d31810c7aa1c4f6717ed0aa77695d44701"
+    },
+    {
+      "path": "FW-06/CH11/regression_ch10.elf",
+      "sha256": "f7a5c9ea5c2ce876f2fab55ea918e5883f2f88ae35e8a6a3e40f0e35ac5e5cee"
+    },
+    {
+      "path": "FW-06/CH11/regression_ch10.log",
+      "sha256": "29c63ea918cd53e94a1a48b70b0a7245b63281982827ff89e29e9d887f0d8c41"
+    },
+    {
+      "path": "FW-06/CH11/repaired.elf",
+      "sha256": "47591b91a289a5ab2445db7404989de9e60ec459b6d159e787ab14782a54d056"
+    },
+    {
+      "path": "FW-06/CH11/repaired.log",
+      "sha256": "88e09c0ed8c85b0c89843adf74a7eaec03ebf1d6881a88bb54996725cf24aeea"
+    },
+    {
+      "path": "FW-06/CH11/start.S",
+      "sha256": "eff89c48f8dbc09442c8d8775326d0965db39cb59776f2f1316bfd3afc74551d"
+    },
+    {
+      "path": "FW-06/CH11/test.c",
+      "sha256": "f7a899db7f86baf4a226e8aeecdf1b027c0b5abd65fc188aa9605d75677cd658"
+    },
+    {
+      "path": "FW-06/CH12/component.o",
+      "sha256": "f3276ecc2f00ef259cb3c4d2895310747653067a3d3c056e3f339790d1349441"
+    },
+    {
+      "path": "FW-06/CH12/component_disasm.txt",
+      "sha256": "7fae9b39e7d73a02cd120cbb8b61d6f220275e9f4b73f717c14bee04ada5d51c"
+    },
+    {
+      "path": "FW-06/CH12/component_size.txt",
+      "sha256": "c8496c94c67246f5cbe58a9ee2e417e3febb94a62fbebab78d3e4d4c7d6db488"
+    },
+    {
+      "path": "FW-06/CH12/exercises.md",
+      "sha256": "839661ae894e3e97e2540627339f5d8cb75eff4d1beca77d5702d8dcb5e4d1e2"
+    },
+    {
+      "path": "FW-06/CH12/fault_premature.elf",
+      "sha256": "5d3ff36e0ac4b71d11c0eb031c76aba3998695b1751cd741c11df71a734c4ac5"
+    },
+    {
+      "path": "FW-06/CH12/fault_premature.log",
+      "sha256": "bdaf0646fd5396cef030a65d219ea4988f1e257a3765fb783d3fab92d6b063f8"
+    },
+    {
+      "path": "FW-06/CH12/link.ld",
+      "sha256": "ad72309915c2fc12326fe979415b656038bf58873976f51c1603bd3d11796f96"
+    },
+    {
+      "path": "FW-06/CH12/nominal.elf",
+      "sha256": "eef101e508ccb6d6d4938dec6e8e792161714c452b1a826d1e233b168c497610"
+    },
+    {
+      "path": "FW-06/CH12/nominal.log",
+      "sha256": "e532be7c22ee473b86bcf76b5c80dba5ff44f0d894722655f43b3d480d22eeb7"
+    },
+    {
+      "path": "FW-06/CH12/nominal_header.txt",
+      "sha256": "6bc08e20642cbc8c8aa15384a5e4ebf5eb355115649ffa74c3724dabaf5a0e98"
+    },
+    {
+      "path": "FW-06/CH12/prediction.txt",
+      "sha256": "e60c9e7188960d8772608439e8d86c2c59d5bd42dc8466020007db32b9b2e936"
+    },
+    {
+      "path": "FW-06/CH12/regression_ch11.elf",
+      "sha256": "6a70d8b551b4eee1819daf32b12d391f23f531821b9f9cda61cb33cfc726f18a"
+    },
+    {
+      "path": "FW-06/CH12/regression_ch11.log",
+      "sha256": "88e09c0ed8c85b0c89843adf74a7eaec03ebf1d6881a88bb54996725cf24aeea"
+    },
+    {
+      "path": "FW-06/CH12/repaired.elf",
+      "sha256": "91c9fd4d4c585b740793c200eff995dbd074d9f5ce76938362e4898d622f277e"
+    },
+    {
+      "path": "FW-06/CH12/repaired.log",
+      "sha256": "e532be7c22ee473b86bcf76b5c80dba5ff44f0d894722655f43b3d480d22eeb7"
+    },
+    {
+      "path": "FW-06/CH12/start.S",
+      "sha256": "eff89c48f8dbc09442c8d8775326d0965db39cb59776f2f1316bfd3afc74551d"
+    },
+    {
+      "path": "FW-06/CH12/test.c",
+      "sha256": "788286e42f4a7d54aa8441ba75b4f28000fc1ea7dfabd68bf0092e7fc529d3cd"
+    },
+    {
+      "path": "FW-06/CH12/timing.txt",
+      "sha256": "16c66e9e0209ecf2727ea9121fdfa84acb299c0ca7ab3ac4391edc6961a889e4"
+    },
+    {
+      "path": "FW-06/CH12/uart.c",
+      "sha256": "a536cad6b4769f686ce27d46c22ea5aae7a9094927acf3d997b48e5230f8c21b"
+    },
+    {
+      "path": "FW-06/CH12/uart.h",
+      "sha256": "a7f382a95e4a806ee82ba38a3944d246cec81873777c47872d854585e0cc7c88"
+    },
+    {
+      "path": "FW-06/CH13/component.o",
+      "sha256": "961653fea03c6d00bfdd787b1f95384bbc6291e69a6b75690386c2fe808d3485"
+    },
+    {
+      "path": "FW-06/CH13/component_disasm.txt",
+      "sha256": "ce9c04bf1d4930e192a5f6c8dfe9953c197696d516c96d35e973f694281d6ccc"
+    },
+    {
+      "path": "FW-06/CH13/component_size.txt",
+      "sha256": "2ed0ad968b7fa3c352f3d8ef96e277b10c7b9a0051bb49f46c3b47c1190d45f1"
+    },
+    {
+      "path": "FW-06/CH13/exercises.md",
+      "sha256": "13b26ca28305ebbf06b3ed0ed7f3378e45d623beba428bd73b74f9fb8a8c7c4c"
+    },
+    {
+      "path": "FW-06/CH13/fault_submit_first.elf",
+      "sha256": "fd4f75c4810df2ca0e1925032f9e6ab1451254fc65715beec7da00d87cea406e"
+    },
+    {
+      "path": "FW-06/CH13/fault_submit_first.log",
+      "sha256": "db4da644d1a7ef628ce0bbb8f8b5f4578855f4f70ef433342ca13106cc5cf478"
+    },
+    {
+      "path": "FW-06/CH13/fault_tear.elf",
+      "sha256": "c30b7ea5ec16ca8f112eb4a17972448adbfc646b22452e8de0b21f93d5948005"
+    },
+    {
+      "path": "FW-06/CH13/fault_tear.log",
+      "sha256": "9c7969e4c24a3b747432ff7421fce886054764d37a467349cd08a6d44d38c2cc"
+    },
+    {
+      "path": "FW-06/CH13/link.ld",
+      "sha256": "ad72309915c2fc12326fe979415b656038bf58873976f51c1603bd3d11796f96"
+    },
+    {
+      "path": "FW-06/CH13/nominal.elf",
+      "sha256": "b9ef4581e0f647abbd8cee3f4b4c64cfc3ae025d2ba628998eae99eb7c0bfee8"
+    },
+    {
+      "path": "FW-06/CH13/nominal.log",
+      "sha256": "466f0cd424a5c527f7b14a1870a0ce97ae8a9fe0540b5f0077d33834619cf433"
+    },
+    {
+      "path": "FW-06/CH13/nominal_header.txt",
+      "sha256": "6f6648c9b8c55dc2e3726d9b807600788fb59e7edf330c342c1fbfec4d232c34"
+    },
+    {
+      "path": "FW-06/CH13/prediction.txt",
+      "sha256": "e3f71599b78074ae56b4cdfb3343127d0bad47a84166f3b817c4d7688e9d322e"
+    },
+    {
+      "path": "FW-06/CH13/regression_ch12.elf",
+      "sha256": "842549f08bacd14e1d6c496a48832025f5da758587ed0ad41c2f1672d8258fcc"
+    },
+    {
+      "path": "FW-06/CH13/regression_ch12.log",
+      "sha256": "e532be7c22ee473b86bcf76b5c80dba5ff44f0d894722655f43b3d480d22eeb7"
+    },
+    {
+      "path": "FW-06/CH13/repaired.elf",
+      "sha256": "2876ba6070681b090ae3c51494a8d43a76e5fdc2b192a82b99b27cc41fd09aab"
+    },
+    {
+      "path": "FW-06/CH13/repaired.log",
+      "sha256": "466f0cd424a5c527f7b14a1870a0ce97ae8a9fe0540b5f0077d33834619cf433"
+    },
+    {
+      "path": "FW-06/CH13/start.S",
+      "sha256": "eff89c48f8dbc09442c8d8775326d0965db39cb59776f2f1316bfd3afc74551d"
+    },
+    {
+      "path": "FW-06/CH13/test.c",
+      "sha256": "74a3f6cebb0845b5cadf4c9dc53a612549c331b397d02e6e42486d049bfbe50e"
+    },
+    {
+      "path": "FW-06/CH13/tsend.c",
+      "sha256": "e65c52973cf35744dadc051642d741ef17b25405ef1558278ed7976bdfed36fa"
+    },
+    {
+      "path": "FW-06/CH13/tsend.h",
+      "sha256": "797b6a42aa3c9739a13392edf8f0d6f573b379a02404d5adc8ba7d68d2c70f9e"
+    },
+    {
+      "path": "FW-06/CH14/component.o",
+      "sha256": "67af98c07f62d75b3cf874e935190383efa4d9f394a6ca78ed57be96130584fa"
+    },
+    {
+      "path": "FW-06/CH14/component_disasm.txt",
+      "sha256": "3201900b960f0233e23b332d835d6dfe55a0215fa4f82430edd4fe1c4e1aa69e"
+    },
+    {
+      "path": "FW-06/CH14/component_size.txt",
+      "sha256": "b14fb04d53005fe743ab095f3b1b128b495b4852d18c115efa293f8e137796e1"
+    },
+    {
+      "path": "FW-06/CH14/exercises.md",
+      "sha256": "ac373c6a1a85ce8a6aced3467a3157230043cd68ca1399eb1c428f1c68fb1dcd"
+    },
+    {
+      "path": "FW-06/CH14/fault_no_complete.elf",
+      "sha256": "40b61c40aca2f717301de37207c31f31c34505403f184a7945aa733374714879"
+    },
+    {
+      "path": "FW-06/CH14/fault_no_complete.log",
+      "sha256": "3657b350d1c64d0742f5637fa284cfb1e394db7304fe215b6c83b3637c8c0f8f"
+    },
+    {
+      "path": "FW-06/CH14/irq.c",
+      "sha256": "9fb8ba25a135d9487e4f20842c19d70b0777233f5de21d76e3c986cf95ac28f4"
+    },
+    {
+      "path": "FW-06/CH14/irq.h",
+      "sha256": "cfab88e828743943fa69173a0b0c39b33c28c925fb105bc33805c6929af089f1"
+    },
+    {
+      "path": "FW-06/CH14/latency.txt",
+      "sha256": "ce009c20daa65947d6be761fe267ee6ba7b9840ecee3ccd7a0a3b3faabebc03d"
+    },
+    {
+      "path": "FW-06/CH14/link.ld",
+      "sha256": "ad72309915c2fc12326fe979415b656038bf58873976f51c1603bd3d11796f96"
+    },
+    {
+      "path": "FW-06/CH14/nominal.elf",
+      "sha256": "19fa44fcb8d35c7b7d60f76e45cbc8c530873181fd4cfbac2bf25e82d1b990a9"
+    },
+    {
+      "path": "FW-06/CH14/nominal.log",
+      "sha256": "35e5435667e2fe0fa8294672bb09705ac2b15713972ad79bd2c7087d3dab39c3"
+    },
+    {
+      "path": "FW-06/CH14/nominal_header.txt",
+      "sha256": "32ef1b5966b031c6cde554e4d19f5f39afb9d4b08bed58b02e86369c101553e3"
+    },
+    {
+      "path": "FW-06/CH14/prediction.txt",
+      "sha256": "79d71c3447bda47cc38157645c998ec0852a222b226eb9520140359d821b1882"
+    },
+    {
+      "path": "FW-06/CH14/regression_ch13.elf",
+      "sha256": "2257a03d128b08356c61bdb37241e7c8bd7f3920562ccc0049411d1826bbbf6d"
+    },
+    {
+      "path": "FW-06/CH14/regression_ch13.log",
+      "sha256": "466f0cd424a5c527f7b14a1870a0ce97ae8a9fe0540b5f0077d33834619cf433"
+    },
+    {
+      "path": "FW-06/CH14/repaired.elf",
+      "sha256": "ac5ba69e59efaea7d4c42c66d3d62452ae69aaf85652600e0e36acc1b3d72e30"
+    },
+    {
+      "path": "FW-06/CH14/repaired.log",
+      "sha256": "35e5435667e2fe0fa8294672bb09705ac2b15713972ad79bd2c7087d3dab39c3"
+    },
+    {
+      "path": "FW-06/CH14/start.S",
+      "sha256": "eff89c48f8dbc09442c8d8775326d0965db39cb59776f2f1316bfd3afc74551d"
+    },
+    {
+      "path": "FW-06/CH14/test.c",
+      "sha256": "262f89f852650e47c40f70de7f0ee99c4f0b5aa8dbaad27a048187666c3e66de"
+    },
+    {
+      "path": "FW-06/CH15/component.o",
+      "sha256": "816dc3cedb4b0ee5133ba487889f81de7d049e3e5e43e0cd1bd34b356579c125"
+    },
+    {
+      "path": "FW-06/CH15/component_disasm.txt",
+      "sha256": "80d6b8e561306f6e4dabc39cecbae647c5ff6cefa4a0a64d37b77304abca077f"
+    },
+    {
+      "path": "FW-06/CH15/component_size.txt",
+      "sha256": "71bd3f6057f2c4f7bfa699c623ed2b9e9625b451223f1d3b347da4adf583281c"
+    },
+    {
+      "path": "FW-06/CH15/drv.c",
+      "sha256": "8825e3b4940828d17fec5748996632c1493fa8ef2fec631f76c7ece81e4789a7"
+    },
+    {
+      "path": "FW-06/CH15/drv.h",
+      "sha256": "6f93112e4a26bc6e511dda3db6ccf9b65a12c0dade31b73406e38838ba9dcc6a"
+    },
+    {
+      "path": "FW-06/CH15/exercises.md",
+      "sha256": "0f931f0a7947da8846969c3840cd71f84173d56fdb81eddd9f4f34773ae10e8f"
+    },
+    {
+      "path": "FW-06/CH15/fault_order.elf",
+      "sha256": "7da3fbc22acbf4e8d283ea1bbb34960443bf6710e6fb4af3ea10942f0681e420"
+    },
+    {
+      "path": "FW-06/CH15/fault_order.log",
+      "sha256": "6db811ad165faf9bf38df95facf8724ada3cfda83d544e3bdc86c227fd606241"
+    },
+    {
+      "path": "FW-06/CH15/fault_rmw.elf",
+      "sha256": "3a6e21d920d086b7ddea4ef6890347a3500ebf43a4e69ab60849232d9bacd486"
+    },
+    {
+      "path": "FW-06/CH15/fault_rmw.log",
+      "sha256": "283b3cc7bb93d39c879b44f84f9983fa3d8314fabc913e311636edaf28ac33e0"
+    },
+    {
+      "path": "FW-06/CH15/field_check.txt",
+      "sha256": "1fe9dc15903ffb5d415e0b1a06ca20bb1423112bd3e94d7b44f27edc7caf941b"
+    },
+    {
+      "path": "FW-06/CH15/link.ld",
+      "sha256": "ad72309915c2fc12326fe979415b656038bf58873976f51c1603bd3d11796f96"
+    },
+    {
+      "path": "FW-06/CH15/nominal.elf",
+      "sha256": "49dc07c56a3952bd1c77b721c10dc7ecd5f44c8f8ee798165c6eb8d3ff410bc2"
+    },
+    {
+      "path": "FW-06/CH15/nominal.log",
+      "sha256": "34be4111c527db7fe675d1ebe3e6512e3b8ffb15f130af7ed46cd583786e5990"
+    },
+    {
+      "path": "FW-06/CH15/nominal_header.txt",
+      "sha256": "48b1f3638cf211c1db1b0ac687620d7fd057f72b0eea029f84d0853b2fbaeb98"
+    },
+    {
+      "path": "FW-06/CH15/prediction.txt",
+      "sha256": "a9ad255bfe4760c35432a6cd5dd3987210544205c720695e2434314248c9a6f1"
+    },
+    {
+      "path": "FW-06/CH15/regression_ch13.elf",
+      "sha256": "6cd1fcfbc225945d86d330d2dd37e00cf7472df2b1a1102621b0259b34138262"
+    },
+    {
+      "path": "FW-06/CH15/regression_ch13.log",
+      "sha256": "466f0cd424a5c527f7b14a1870a0ce97ae8a9fe0540b5f0077d33834619cf433"
+    },
+    {
+      "path": "FW-06/CH15/regression_ch14.elf",
+      "sha256": "c167d4ca50d0d9e0367ffb221f6809b9fa1cde691d01eef202c05717c335f18b"
+    },
+    {
+      "path": "FW-06/CH15/regression_ch14.log",
+      "sha256": "35e5435667e2fe0fa8294672bb09705ac2b15713972ad79bd2c7087d3dab39c3"
+    },
+    {
+      "path": "FW-06/CH15/repaired.elf",
+      "sha256": "fd262c75a2649bd3ba7946bd834fe69fbc1b1e3e5ad261bb17db2bcdd74e8f1c"
+    },
+    {
+      "path": "FW-06/CH15/repaired.log",
+      "sha256": "34be4111c527db7fe675d1ebe3e6512e3b8ffb15f130af7ed46cd583786e5990"
+    },
+    {
+      "path": "FW-06/CH15/start.S",
+      "sha256": "eff89c48f8dbc09442c8d8775326d0965db39cb59776f2f1316bfd3afc74551d"
+    },
+    {
+      "path": "FW-06/CH15/test.c",
+      "sha256": "19398e36d1ae26a48d861566c87c88d8adce9bd5d235561cb4da2424d87f1d3d"
+    },
+    {
+      "path": "FW-06/evidence/evidence_day3.md",
+      "sha256": "0e98de24c19e7213c9fabd6fd1d2f01a7236c8b0d22345aa2df441dab4378420"
+    },
+    {
+      "path": "FW-06/final/summary_day3.md",
+      "sha256": "b82f592eca3f5f821d62f11b159060b8a1dab4ff08429c98a5fb6d4da8038d09"
+    },
+    {
+      "path": "FW-06/requirements/contracts_day3.md",
+      "sha256": "4312a700fc8bac68e3ccec3abee35d7c0f804685affeead7782787281be1e88b"
+    }
+  ],
+  "reviewer": "",
+  "assessment_status": "NOT_APPLICABLE"
+}
