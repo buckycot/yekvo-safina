@@ -1,0 +1,71 @@
+component.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <uart_putc_polling>:
+   0:	00050693          	mv	a3,a0
+
+00000004 <.LBB14>:
+   4:	04050a63          	beqz	a0,58 <.L5>
+			4: R_RISCV_BRANCH	.L5
+   8:	01052783          	lw	a5,16(a0)
+
+0000000c <.LBE14>:
+   c:	00100513          	li	a0,1
+
+00000010 <.LBB17>:
+  10:	04078a63          	beqz	a5,64 <.L1>
+			10: R_RISCV_BRANCH	.L1
+  14:	0006a803          	lw	a6,0(a3)
+  18:	04080663          	beqz	a6,64 <.L1>
+			18: R_RISCV_BRANCH	.L1
+  1c:	0046a883          	lw	a7,4(a3)
+  20:	04088263          	beqz	a7,64 <.L1>
+			20: R_RISCV_BRANCH	.L1
+  24:	0086a503          	lw	a0,8(a3)
+
+00000028 <.LBE17>:
+  28:	02050c63          	beqz	a0,60 <.L11>
+			28: R_RISCV_BRANCH	.L11
+
+0000002c <.L3>:
+  2c:	02060263          	beqz	a2,50 <.L12>
+			2c: R_RISCV_BRANCH	.L12
+
+00000030 <.LBB18>:
+  30:	00082783          	lw	a5,0(a6)
+
+00000034 <.LBE19>:
+  34:	fff60613          	addi	a2,a2,-1
+
+00000038 <.LVL7>:
+  38:	00a7f7b3          	and	a5,a5,a0
+
+0000003c <.LVL8>:
+  3c:	00c6a703          	lw	a4,12(a3)
+  40:	fee796e3          	bne	a5,a4,2c <.L3>
+			40: R_RISCV_BRANCH	.L3
+
+00000044 <.LBB21>:
+  44:	00b8a023          	sw	a1,0(a7)
+
+00000048 <.LBE21>:
+  48:	00000513          	li	a0,0
+  4c:	00008067          	ret
+
+00000050 <.L12>:
+  50:	00200513          	li	a0,2
+  54:	00008067          	ret
+
+00000058 <.L5>:
+  58:	00100513          	li	a0,1
+
+0000005c <.LVL13>:
+  5c:	00008067          	ret
+
+00000060 <.L11>:
+  60:	00100513          	li	a0,1
+
+00000064 <.L1>:
+  64:	00008067          	ret

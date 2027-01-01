@@ -1,0 +1,9 @@
+demo e0 W32 addr=0x80000E0C data=0xA5A55A5A
+demo e1 W32 addr=0x80000E0C data=0xA5A55A5A
+demo e2 R32 addr=0x80000E0C data=0xA5A55A5A
+RESULT c11_demo strong=FAIL k=1 weak=PASS
+RESULT c11_readonly strong=PASS k=- weak=PASS
+RESULT c11_writeonly strong=FAIL k=1 weak=PASS
+thresh e0 W32 addr=0x80000E1C data=0x000003FF
+thresh e1 W32 addr=0x80000E1C data=0x000003FF
+RESULT c11_transfer strong=FAIL k=1 weak=PASS

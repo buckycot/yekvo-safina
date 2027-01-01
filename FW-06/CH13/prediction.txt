@@ -1,0 +1,6 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+timeout 30 ticks, counter +10 per status read
+ready at poll 1 or 3: one submit. never ready: TIMEOUT at elapsed 30, zero submit
+ready at poll 4 (elapsed 30): boundary, TIMEOUT. rollover from 0xFFFFFFF0: same behaviour
+FAULT_SUBMIT_FIRST: first divergence at event 1 (write before the deadline check)
+FAULT_TEAR: sample hi=1 lo=0xFFFFFFFF, outside the range of counter states

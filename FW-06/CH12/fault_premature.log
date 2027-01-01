@@ -1,0 +1,27 @@
+c12_ready1 e0 W32 addr=0x80000C58 data=0x00000041
+c12_ready1 e1 R32 addr=0x80000C54 data=0x00000001
+c12_ready1 e2 W32 addr=0x80000C58 data=0x00000041
+RESULT c12_ready1 strong=FAIL k=0 weak=PASS
+FRAME 0100000101
+c12_ready3 e0 W32 addr=0x80000C58 data=0x00000041
+c12_ready3 e1 R32 addr=0x80000C54 data=0x00000000
+c12_ready3 e2 R32 addr=0x80000C54 data=0x00000000
+c12_ready3 e3 R32 addr=0x80000C54 data=0x00000001
+c12_ready3 e4 W32 addr=0x80000C58 data=0x00000041
+RESULT c12_ready3 strong=FAIL k=0 weak=PASS
+c12_lastpoll e0 W32 addr=0x80000C58 data=0x00000041
+c12_lastpoll e1 R32 addr=0x80000C54 data=0x00000000
+c12_lastpoll e2 R32 addr=0x80000C54 data=0x00000000
+c12_lastpoll e3 R32 addr=0x80000C54 data=0x00000000
+c12_lastpoll e4 R32 addr=0x80000C54 data=0x00000000
+c12_lastpoll e5 R32 addr=0x80000C54 data=0x00000001
+c12_lastpoll e6 W32 addr=0x80000C58 data=0x00000041
+RESULT c12_lastpoll strong=FAIL k=0 weak=PASS
+c12_never e0 W32 addr=0x80000C58 data=0x00000041
+c12_never e1 R32 addr=0x80000C54 data=0x00000000
+c12_never e2 R32 addr=0x80000C54 data=0x00000000
+c12_never e3 R32 addr=0x80000C54 data=0x00000000
+c12_never e4 R32 addr=0x80000C54 data=0x00000000
+c12_never e5 R32 addr=0x80000C54 data=0x00000000
+RESULT c12_never strong=FAIL k=0 weak=PASS
+RESULT c12_badcontract strong=PASS k=- weak=PASS

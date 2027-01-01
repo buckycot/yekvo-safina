@@ -1,0 +1,21 @@
+trace 0,0,0,0
+trace 1,1,0,0
+trace 1,1,1,0
+trace 1,1,1,0
+after 5 opportunities H=5 A=0
+RESULT c14_lifecycle strong=FAIL k=3 weak=PASS
+RESULT c14_foreground strong=FAIL k=- weak=PASS
+shared_counter=1 single_writer_total=2
+RESULT c14_shared strong=PASS k=- weak=PASS
+LAT 5 2 5
+LAT 18 3 6
+LAT 31 4 7
+LAT 44 5 8
+LAT 57 6 9
+LAT 70 0 3
+LAT 83 1 4
+LAT 96 2 5
+LAT 109 3 6
+LAT 122 4 7
+LAT 135 5 8
+LAT 148 6 9

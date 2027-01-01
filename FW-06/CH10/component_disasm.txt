@@ -1,0 +1,55 @@
+component.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <mc_read_status>:
+   0:	02058063          	beqz	a1,20 <.L3>
+			0: R_RISCV_BRANCH	.L3
+   4:	00052783          	lw	a5,0(a0)
+   8:	0037f713          	andi	a4,a5,3
+   c:	00071e63          	bnez	a4,28 <.L4>
+			c: R_RISCV_BRANCH	.L4
+
+00000010 <.LBB6>:
+  10:	0007a783          	lw	a5,0(a5)
+
+00000014 <.LBE6>:
+  14:	00f5a023          	sw	a5,0(a1)
+  18:	00000513          	li	a0,0
+
+0000001c <.LVL3>:
+  1c:	00008067          	ret
+
+00000020 <.L3>:
+  20:	fff00513          	li	a0,-1
+
+00000024 <.LVL5>:
+  24:	00008067          	ret
+
+00000028 <.L4>:
+  28:	fff00513          	li	a0,-1
+
+0000002c <.LVL7>:
+  2c:	00008067          	ret
+
+00000030 <mc_send>:
+  30:	00452783          	lw	a5,4(a0)
+  34:	0037f713          	andi	a4,a5,3
+  38:	00071863          	bnez	a4,48 <.L7>
+			38: R_RISCV_BRANCH	.L7
+
+0000003c <.LBB8>:
+  3c:	00b7a023          	sw	a1,0(a5)
+
+00000040 <.LBE8>:
+  40:	00000513          	li	a0,0
+
+00000044 <.LVL11>:
+  44:	00008067          	ret
+
+00000048 <.L7>:
+  48:	fff00513          	li	a0,-1
+
+0000004c <.LVL13>:
+  4c:	00008067          	ret

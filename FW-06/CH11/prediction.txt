@@ -1,0 +1,7 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+DEMO: W32 V then R32 V from DEMO (V=0xA5A55A5A), Nw=1, Nr=1
+read-only ID: write rejected, one read. write-only CTRL: one write, read rejected
+THRESH: 1023 written once, 1024 rejected with no event
+FAULT_NEIGHBOR: first divergence at the READ (event 1, target identity)
+FAULT_DUP: first divergence at event 1 (second write)
+FAULT_RANGE: second write event appears (k=1)

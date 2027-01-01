@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+     80	      0	      0	     80	     50	component.o

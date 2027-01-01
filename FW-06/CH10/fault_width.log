@@ -1,0 +1,5 @@
+read e0 R32 addr=0x80000C94 data=0xCAFE0001
+RESULT c10_read strong=PASS k=- weak=PASS
+write e0 W8 addr=0x80000C98 data=0x000000A5
+RESULT c10_write strong=FAIL k=0 weak=PASS
+RESULT c10_misaligned strong=PASS k=- weak=PASS

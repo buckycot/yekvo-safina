@@ -1,0 +1,4 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+(E,P,H,A): (0,0,0,0) -> (1,1,0,0) -> (1,1,1,0) -> (0,0,1,1)
+FAULT_NO_COMPLETE: row 3 stays (1,1,1,0); handler re-enters on each opportunity
+latency: event->entry 0..6 ticks, event->completion 3..9 ticks
