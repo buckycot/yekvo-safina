@@ -1,0 +1,17 @@
+init e0 R32 addr=0x80001164 data=0x80000000
+init e1 W32 addr=0x80001164 data=0x00001A50
+init e2 W32 addr=0x80001164 data=0x00001A51
+init e3 R32 addr=0x80001480 data=0x000003E8
+init e4 R32 addr=0x80001168 data=0x00000000
+init e5 R32 addr=0x80001480 data=0x000003F2
+init e6 R32 addr=0x80001168 data=0x00000001
+init e7 R32 addr=0x80001480 data=0x000003FC
+RESULT c15_init strong=PASS k=- weak=PASS
+RESULT c15_event strong=PASS k=- weak=PASS
+RESULT c15_stuck strong=PASS k=- weak=PASS
+RESULT c15_error_sticky strong=PASS k=- weak=PASS
+RESULT c15_boundary strong=PASS k=- weak=PASS
+RESULT c15_recovery strong=PASS k=- weak=PASS
+RESULT c15_illegal strong=PASS k=- weak=PASS
+MASKS EN=0x00000001 MODE=0x00000070 DIV=0x0000FF00 EVENT=0x80000000
+ENCODE 5,26=0x00001A50

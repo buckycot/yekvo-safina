@@ -1,0 +1,6 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+init(5,26): R ctrl, W 0x1A50, W 0x1A51, bounded READY wait; EVENT stays 1
+READY stuck: TIMEOUT, exactly 2 writes, state ERROR; no further writes while in ERROR
+ready exactly at the deadline: TIMEOUT
+FAULT_RMW: first divergence at event 1 (write carries bit 31, EVENT lost); config still correct
+FAULT_ORDER: first divergence at event 1 (enable before MODE); READY never appears

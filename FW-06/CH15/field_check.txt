@@ -1,0 +1,6 @@
+MODEL register, independent host calculation M=((1<<(h-l+1))-1)<<l
+EN   [0:0]   0x00000001
+MODE [6:4]   0x00000070   legal 0..5, 6 and 7 reserved
+DIV  [15:8]  0x0000FF00   legal 1..255, 0 illegal
+EVENT[31:31] 0x80000000   W1C
+Matches the values printed by the target build. encode(5,26)=0x1A50.
