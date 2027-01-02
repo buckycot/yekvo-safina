@@ -1,0 +1,7 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+
+Invariants: every acquisition finishes within 10 units of release; Np = Nc + Nq + Nd at freeze; a waiting telemetry step returns; a missing device event ends in a timeout.
+Queue pressure (device delay 35): high-water mark reaches 4 and drops are counted.
+FAULT_BLOCKING with device delay 120: the first late acquisition is release index 1 (release 10).
+FAULT_NO_TIMEOUT: missing-event case never records a timeout.
+FAULT_BOOL_FLAG: produced advances without a matching consumed, queued or dropped entry.

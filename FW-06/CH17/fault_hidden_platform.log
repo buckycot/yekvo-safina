@@ -1,0 +1,17 @@
+before_A e0 R32 addr=0x80001164 data=0x00000001
+before_A e1 W32 addr=0x80001160 data=0x0000004F
+before_A e2 R32 addr=0x80001164 data=0x00000001
+before_A e3 W32 addr=0x80001160 data=0x0000004B
+RESULT c17_before_A strong=PASS k=- weak=PASS
+after_A e0 R32 addr=0x80001164 data=0x00000001
+after_A e1 W32 addr=0x80001160 data=0x0000004F
+after_A e2 R32 addr=0x80001164 data=0x00000001
+after_A e3 W32 addr=0x80001160 data=0x0000004B
+RESULT c17_after_A strong=PASS k=- weak=PASS
+after_B e0 R32 addr=0x8000115C data=0x00000000
+after_B e1 W32 addr=0x80001160 data=0x0000004F
+after_B e2 R32 addr=0x8000115C data=0x00000000
+after_B e3 W32 addr=0x80001158 data=0x0000004B
+RESULT c17_after_B strong=FAIL k=1 weak=PASS
+STATE log=0 2 2 actual=2 app=2
+RESULT c17_state_owner strong=PASS k=- weak=PASS

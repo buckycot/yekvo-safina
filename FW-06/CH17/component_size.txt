@@ -1,0 +1,6 @@
+   text	   data	    bss	    dec	    hex	filename
+     32	      0	     16	     48	     30	bsp.o
+     56	      0	      0	     56	     38	drv.o
+    212	      0	      0	    212	     d4	svc.o
+     92	      0	      0	     92	     5c	app.o
+    176	      0	      0	    176	     b0	before.o

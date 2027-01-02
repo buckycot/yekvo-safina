@@ -1,0 +1,2 @@
+         U plat_a_tx
+         U svc_publish

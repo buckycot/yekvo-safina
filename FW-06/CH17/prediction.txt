@@ -1,0 +1,6 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+
+Platform A and B each produce: read status, write 'O', read status, write 'K', at their own addresses. before.c and the layered code give the same trace on A.
+FAULT_HIDDEN_PLATFORM: A still passes; on B the first write goes to the platform A register (k=1).
+FAULT_CROSS_STATE: timeout case leaves the service state different from its last logged transition.
+nm -u app.o lists no platform symbol unless the hidden dependency is present.

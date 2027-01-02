@@ -1,0 +1,23 @@
+c12_ready1 e0 R32 addr=0x80000C1C data=0x00000001
+c12_ready1 e1 W32 addr=0x80000C20 data=0x00000041
+RESULT c12_ready1 strong=PASS k=- weak=PASS
+FRAME 0100000101
+c12_ready3 e0 R32 addr=0x80000C1C data=0x00000000
+c12_ready3 e1 R32 addr=0x80000C1C data=0x00000000
+c12_ready3 e2 R32 addr=0x80000C1C data=0x00000001
+c12_ready3 e3 W32 addr=0x80000C20 data=0x00000041
+RESULT c12_ready3 strong=PASS k=- weak=PASS
+c12_lastpoll e0 R32 addr=0x80000C1C data=0x00000000
+c12_lastpoll e1 R32 addr=0x80000C1C data=0x00000000
+c12_lastpoll e2 R32 addr=0x80000C1C data=0x00000000
+c12_lastpoll e3 R32 addr=0x80000C1C data=0x00000000
+c12_lastpoll e4 R32 addr=0x80000C1C data=0x00000001
+c12_lastpoll e5 W32 addr=0x80000C20 data=0x00000041
+RESULT c12_lastpoll strong=PASS k=- weak=PASS
+c12_never e0 R32 addr=0x80000C1C data=0x00000000
+c12_never e1 R32 addr=0x80000C1C data=0x00000000
+c12_never e2 R32 addr=0x80000C1C data=0x00000000
+c12_never e3 R32 addr=0x80000C1C data=0x00000000
+c12_never e4 R32 addr=0x80000C1C data=0x00000000
+RESULT c12_never strong=PASS k=- weak=PASS
+RESULT c12_badcontract strong=PASS k=- weak=PASS

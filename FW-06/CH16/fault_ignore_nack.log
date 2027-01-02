@@ -1,0 +1,19 @@
+c16_spi L0 D1 R1 F0 D0 R0 F0 D1 R1 F0 D0 R0 F0 D0 R0 F0 D1 R1 F0 D0 R0 F0 D1 R1 F0 H0
+DEVICE accepted=1 controller_status=1
+RESULT c16_spi strong=PASS k=- weak=PASS
+c16_timeout_trace L0 H0
+RESULT c16_spi_timeout strong=PASS k=- weak=PASS
+c16_spi_after_timeout L0 D1 R1 F0 D0 R0 F0 D1 R1 F0 D0 R0 F0 D0 R0 F0 D1 R1 F0 D0 R0 F0 D1 R1 F0 H0
+DEVICE accepted=1 controller_status=1
+RESULT c16_spi_after_timeout strong=PASS k=- weak=PASS
+GPIO out=1 dir=1 pin=1
+RESULT c16_gpio strong=PASS k=- weak=PASS
+c16_i2c_ack S0 B160 A1 B16 A1 B34 A1 P0
+I2C serialized_bits=29 data_bytes=2
+RESULT c16_i2c_ack strong=PASS k=- weak=PASS
+c16_i2c_nack S0 B162 A0 B16 A0 B34 A0 P0
+I2C serialized_bits=29 data_bytes=2
+RESULT c16_i2c_nack strong=FAIL k=3 weak=PASS
+c16_i2c_after_nack S0 B160 A1 B16 A1 B34 A1 P0
+I2C serialized_bits=29 data_bytes=2
+RESULT c16_i2c_after_nack strong=PASS k=- weak=PASS

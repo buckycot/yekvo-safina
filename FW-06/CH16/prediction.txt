@@ -1,0 +1,8 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+
+SPI (device samples on the rising edge, mode 0): events L, then D b, R b, F for each bit of 0xA5 MSB first, then H. Device accepts 1 command.
+FAULT_MODE: controller status still completes, but event 1 is a rising edge where a data change is predicted (k=1); device does not accept.
+Ideal serial interval: 8 bits / 1 MHz MODEL clock = 8 us.
+I2C address 0x50, two data bytes: S, A0 ACK, 10 ACK, 22 ACK, P = 29 serialized bits. Address 0x51: S, A2 NACK, P = 11 bits, no data bytes.
+FAULT_IGNORE_NACK: divergence right after the NACK (data byte where STOP is predicted).
+FAULT_GPIO_DIR: output register holds 1 but the pin is not driven.

@@ -1,0 +1,35 @@
+JOB nominal A 0 0 1
+JOB nominal T 1 1 9
+JOB nominal A 10 10 11
+JOB nominal T 11 11 19
+JOB nominal A 20 20 21
+JOB nominal T 21 21 29
+JOB nominal D 25 29 30
+JOB nominal A 30 30 31
+JOB nominal T 31 31 39
+JOB nominal A 40 40 41
+JOB nominal T 41 41 49
+JOB nominal A 50 50 51
+JOB nominal T 51 51 59
+JOB nominal A 60 60 61
+JOB nominal T 61 61 69
+JOB nominal A 70 70 71
+ACC nominal Np=20 Nc=20 Nq=0 Nd=0 hwm=1 timeouts=0 Rmax_acq=1
+RESULT c18_nominal strong=PASS k=- weak=PASS
+RESULT c18_diag strong=PASS k=- weak=PASS
+ACC pressure Np=38 Nc=10 Nq=3 Nd=25 hwm=4 timeouts=0 Rmax_acq=37
+RESULT c18_pressure strong=PASS k=- weak=PASS
+JOB slow A 0 0 1
+JOB slow T 1 1 123
+JOB slow A 10 123 124
+JOB slow A 20 124 125
+JOB slow A 30 125 126
+JOB slow A 40 126 127
+JOB slow A 50 127 128
+JOB slow A 60 128 129
+ACC slow_device Np=28 Nc=3 Nq=3 Nd=22 hwm=4 timeouts=0 Rmax_acq=121
+RESULT c18_slow_device strong=FAIL k=1 weak=PASS
+JOB missing A 0 0 1
+JOB missing T 1 1 1003
+ACC missing_event Np=1 Nc=1 Nq=0 Nd=0 hwm=1 timeouts=0 Rmax_acq=1
+RESULT c18_missing_event strong=FAIL k=0 weak=PASS

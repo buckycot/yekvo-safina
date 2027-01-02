@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    292	      0	      0	    292	    124	ext.o
