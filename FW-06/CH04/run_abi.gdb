@@ -13,6 +13,6 @@ commands
   printf "AFTER_CALL\n"
   info registers s1 sp ra
   print abi_out
-  kill
 end
 continue
+kill
