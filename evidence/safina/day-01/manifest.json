@@ -3,22 +3,45 @@
   "status": "OPEN",
   "source_commit": "",
   "commands": [
-    "riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32",
-    "qemu-system-riscv32 -machine virt",
-    "iverilog / vvp"
+    "(cd FW-06/evidence && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -mno-relax -Wl,--no-relax -Wl,-Ttext=0x80000000 -g -O0 start.S demo.c -o demo.elf)",
+    "(cd FW-06/evidence && riscv64-unknown-elf-readelf -h demo.elf > demo_readelf.txt)",
+    "(cd FW-06/evidence && riscv64-unknown-elf-objdump -d demo.elf > demo_objdump.txt)",
+    "(cd FW-06/evidence; qemu-system-riscv32 -machine virt -bios none -kernel demo.elf -display none -serial none -monitor none -S -gdb tcp::1234 & P=$!; sleep 2; timeout 30 stdbuf -oL gdb-multiarch -q -batch -x run.gdb demo.elf | tee gdb_smoke.txt; kill $P 2>/dev/null || true)",
+    "(cd FW-06/CH00 && iverilog -o pin.vvp pin.v && vvp pin.vvp > nominal.trace)",
+    "(cd FW-06/CH00 && iverilog -o pin_fault.vvp pin_fault.v && vvp pin_fault.vvp > faulty.trace)",
+    "(cd FW-06/CH00 && iverilog -o pin.vvp pin.v && vvp pin.vvp > repaired.trace)",
+    "(cd FW-06/CH01 && iverilog -Ptb.RESET_PC=0 -o /tmp/t.vvp startup_toy.v && vvp /tmp/t.vvp > startup_nominal.trace)",
+    "(cd FW-06/CH01 && iverilog -Ptb.RESET_PC=4 -o /tmp/t.vvp startup_toy.v && vvp /tmp/t.vvp > startup_fault.trace)",
+    "(cd FW-06/CH01 && iverilog -Ptb.RESET_PC=0 -o /tmp/t.vvp startup_toy.v && vvp /tmp/t.vvp > startup_repaired.trace)",
+    "(cd FW-06/CH02 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -c one.S -o one.o && riscv64-unknown-elf-objdump -d -M no-aliases,numeric one.o > one_objdump.txt)",
+    "(cd FW-06/CH02 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -c one_x5.S -o one_x5.o && riscv64-unknown-elf-objdump -d -M no-aliases,numeric one_x5.o > one_x5_objdump.txt)",
+    "(cd FW-06/CH02 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -O0 -c min4.c -o min4_O0.o && riscv64-unknown-elf-objdump -d -M no-aliases,numeric min4_O0.o > min4_O0.dump)",
+    "(cd FW-06/CH02 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -O2 -c min4.c -o min4_O2.o && riscv64-unknown-elf-objdump -d -M no-aliases,numeric min4_O2.o > min4_O2.dump)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -O0 -c f.c -o f_O0.o && riscv64-unknown-elf-objdump -dr f_O0.o > f_O0.dump)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -O2 -c f.c -o f_O2.o && riscv64-unknown-elf-objdump -dr f_O2.o > f_O2.dump)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-readelf -h f_O0.o > readelf_h.txt && riscv64-unknown-elf-readelf -S f_O0.o > readelf_S.txt)",
+    "(cd FW-06/CH03 && gcc -c f.c -o host.o && riscv64-unknown-elf-readelf -h host.o > host_readelf.txt)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-gcc -march=rv32im -mabi=ilp32 -O1 -ffreestanding -c f.c -o f_rv32im.o && riscv64-unknown-elf-objdump -dr f_rv32im.o > f_rv32im.dump)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -O1 -ffreestanding -c f.c -o f_rv32i_O1.o && riscv64-unknown-elf-objdump -dr f_rv32i_O1.o > f_rv32i_O1.dump)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-gcc -march=rv32im -mabi=ilp32 -O1 -ffreestanding -c mul_test.c -o mul_rv32im.o && riscv64-unknown-elf-objdump -dr mul_rv32im.o > mul_rv32im.dump)",
+    "(cd FW-06/CH03 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -O1 -ffreestanding -c mul_test.c -o mul_rv32i.o && riscv64-unknown-elf-objdump -dr mul_rv32i.o > mul_rv32i.dump)",
+    "(cd FW-06/CH04 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -mno-relax -Wl,--no-relax -Wl,-Ttext=0x80000000 -g -O0 ../evidence/start.S abi_main.c helper_broken.S -o abi_broken.elf && riscv64-unknown-elf-objdump -d abi_broken.elf > abi_broken.dump)",
+    "(cd FW-06/CH04; qemu-system-riscv32 -machine virt -bios none -kernel abi_broken.elf -display none -serial none -monitor none -S -gdb tcp::1234 & P=$!; sleep 2; timeout 30 stdbuf -oL gdb-multiarch -q -batch -x run_abi.gdb abi_broken.elf | tee gdb_abi_broken.txt; kill $P 2>/dev/null || true)",
+    "(cd FW-06/CH04 && riscv64-unknown-elf-gcc -march=rv32i -mabi=ilp32 -ffreestanding -nostdlib -mno-relax -Wl,--no-relax -Wl,-Ttext=0x80000000 -g -O0 ../evidence/start.S abi_main.c helper_fixed.S -o abi_fixed.elf && riscv64-unknown-elf-objdump -d abi_fixed.elf > abi_fixed.dump)",
+    "(cd FW-06/CH04; qemu-system-riscv32 -machine virt -bios none -kernel abi_fixed.elf -display none -serial none -monitor none -S -gdb tcp::1234 & P=$!; sleep 2; timeout 30 stdbuf -oL gdb-multiarch -q -batch -x run_abi.gdb abi_fixed.elf | tee gdb_abi_fixed.txt; kill $P 2>/dev/null || true)"
   ],
-  "environment": "Google Colab; GCC 13.2.0, ld 2.42, QEMU 8.2.2, Icarus 12.0",
+  "environment": "Google Colab; GCC 13.2.0, ld 2.42, QEMU 8.2.2, Icarus 12.0 | CH00 traces rerun with Icarus Verilog version 12.0 (stable) ()",
   "prediction": "Recorded before run: smoke test result=42 (CH00-CH04 toolchain), CH02 min4 uses 3 signed compares. CH00 fault: pin stays 0 while q rises (written in the same cell as the run).",
   "actual": "QEMU virt (MODEL): $1 = 42, pc = 0x80000010, sp = 0x80001490. min4: 3x bge. pin fault: q=1, pin=0. ABI fault: s1 0 -> 0xdead, repaired.",
-  "failure_or_limit": "Ready for review is pending: not committed to repo. CH01 startup trace and Build 1 blocked (no EduRV-32 RTL/model). QEMU is MODEL only.",
+  "failure_or_limit": "Ready for review is pending: not committed to repo. CH01 startup trace and Build 1 blocked (no EduRV-32 RTL/model). QEMU is MODEL only. CH04 run_abi.gdb: kill moved out of the breakpoint block after a GDB crash on replay; the stored gdb logs are from the first run. CH00 pin.v and pin_fault.v were revised after the first run to add a bus store and address decode; the recorded prediction was made for the earlier version.",
   "artifacts": [
     {
       "path": "FW-06/CH00/exercises.md",
-      "sha256": "f1eaa1fb5ac9af295f47fe6d857f1195e3cebd632a7538c06f0b1ddf51fe045b"
+      "sha256": "4b531ae8e7c18baea3d1734c383f4b491428b7d8cbfe20dd2fed5a0563c896f5"
     },
     {
       "path": "FW-06/CH00/faulty.trace",
-      "sha256": "814cd644944d8b5b4821e92900b54fc475aea214086a49395bba12904a6dcd96"
+      "sha256": "ad151e49811d8426f6a9faa160eaf3b4d1ac543b947b1c2589fa8e4e755090f6"
     },
     {
       "path": "FW-06/CH00/faulty_prediction.txt",
@@ -26,35 +49,35 @@
     },
     {
       "path": "FW-06/CH00/nominal.trace",
-      "sha256": "963cec8d18b4ac4b2984cc2915fa80b08122c0e2e68f0e31ad2f3af452c3e821"
+      "sha256": "83a3cc5a20e03d7f996b8114039f028c79c4ca417877ddc8cbef1b4467231159"
     },
     {
       "path": "FW-06/CH00/pin.v",
-      "sha256": "4a442a4467170722298325610c44e0fa283191adcf9f0badb0ddb058a118c541"
+      "sha256": "de26f47a6941a4ada0dbb1cbae9953f95db67d2794e162f9fcd63fdcffd9ef53"
     },
     {
       "path": "FW-06/CH00/pin.vvp",
-      "sha256": "fc9f30ea3600bc2a8120cd235d87fddf485058b91d62a853caa63469e930d54c"
+      "sha256": "ae7a3ccaf81282d7bee26d15456742b50ca83dd3c11281b633515ef7972666f5"
     },
     {
       "path": "FW-06/CH00/pin_fault.v",
-      "sha256": "f98ff94cf73047f81a482011029fb60439aec6baa72a24014582400741d0a5e4"
+      "sha256": "73c86ac756aa319781ad5e6fcb01b296da4e7b3a45c4e44542028d7f455d2c55"
     },
     {
       "path": "FW-06/CH00/pin_fault.vvp",
-      "sha256": "d8db27a813b5c1fd61d5c7a69d167a36a81a7c5f6a8adde8b151fccf0b38805b"
+      "sha256": "a62856ddc30a3c7452343596b3e7071bc6784f75f7f47ece6e77a24601a8514e"
     },
     {
       "path": "FW-06/CH00/prediction_table.md",
-      "sha256": "d2a3b23cf6d2178b9926d378b119de42bfacec63910f5aa45ecba7aafc382fb8"
+      "sha256": "4d76872ba682ec7af61d78dc611979711483aeb8f97c578e11cbdb5213716395"
     },
     {
       "path": "FW-06/CH00/repaired.trace",
-      "sha256": "963cec8d18b4ac4b2984cc2915fa80b08122c0e2e68f0e31ad2f3af452c3e821"
+      "sha256": "83a3cc5a20e03d7f996b8114039f028c79c4ca417877ddc8cbef1b4467231159"
     },
     {
       "path": "FW-06/CH00/signal_trace.md",
-      "sha256": "26741e5768eaecf643ab30d846e61659a8d32da2614b84e4e1d81ae0de8f48cf"
+      "sha256": "3d5209c6146fe4cc19c497a92ab671355122a87a707af14f891e57d2fe732dac"
     },
     {
       "path": "FW-06/CH01/exercises.md",
@@ -254,7 +277,7 @@
     },
     {
       "path": "FW-06/CH04/run_abi.gdb",
-      "sha256": "47b919108a37c2d2245bdc87b7e309215ec69b3476f504f0eb51338f8840803a"
+      "sha256": "3a43885d4d41b0ef93d97a3c8400e2ba337a8b312272e072d47679c74e2fb0c2"
     },
     {
       "path": "FW-06/evidence/demo.c",
