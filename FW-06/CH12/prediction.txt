@@ -1,0 +1,5 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+ready at k: k status reads (0..0,1) then exactly one W32 0x41
+never ready, budget 5: five reads, zero writes, TIMEOUT
+invalid contract: zero events
+FAULT_PREMATURE: first divergence at event 0 (write before any status read); final byte still 0x41

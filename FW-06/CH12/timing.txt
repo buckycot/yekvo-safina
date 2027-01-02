@@ -1,0 +1,6 @@
+MODEL framing 8N1, baud 9600, MODEL clock 1000000 Hz, integer divider 104
+frame bits for 0x41: 0100000101 (start, data LSB first, stop); Nbit=10
+Trx=104.1667 us, Ttx=104.0000 us, mismatch=(Ttx-Trx)/Trx=-0.1600 %
+Tframe=10*Trx=1.0417 ms
+timeline (bit: start time us): 0@0.0, 1@104.2, 0@208.3, 0@312.5, 0@416.7, 0@520.8, 0@625.0, 1@729.2, 0@833.3, 1@937.5
+No tolerance limit is claimed. Not an EduRV-32 clock or UART.
