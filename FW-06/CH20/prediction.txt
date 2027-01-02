@@ -1,0 +1,6 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+
+Normal demo: 3 samples sent, each ends SUCCESS. This passes with or without the defect.
+Dead device: TIMEOUT, exactly one terminal transition. A late completion must not change it.
+FAULT_LATE_OVERWRITE: second terminal transition, state becomes SUCCESS.
+Accounting: Np=5, Nc=4, Nq=0, Nd=1.

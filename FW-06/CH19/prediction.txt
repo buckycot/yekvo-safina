@@ -1,0 +1,6 @@
+Expected values derived from the stated MODEL contract and book sections. The script was trial-run before this file, so these are not blind predictions.
+
+Priority inheritance run, ticks 0..11: LLLLHHMMMMMM; HIGH released at 1, finishes at 6, R=5 <= D=8.
+FAULT_NO_PI: MEDIUM runs at tick 2 while HIGH is blocked (first divergence k=2); HIGH finishes at 12, R=11.
+Burst of 25 units: cooperative policy misses an acquisition deadline; preemptive policy with acquisition highest does not; event accounting identity holds in both.
+FAULT_BAD_PRIO (telemetry above acquisition): component check passes, system run misses the deadline.

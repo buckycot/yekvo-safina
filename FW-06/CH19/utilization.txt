@@ -1,0 +1,7 @@
+MODEL time units.
+acquisition C=1 T=10 D=10; telemetry per sample C=2 start + 1 finish, T=10, D=10 (assumed);
+diagnostics C=1, T=48 (assumed minimum gap, events at 25 and 73), D=10 (assumed).
+U (no burst) = 1/10 + 3/10 + 1/48 = 0.42
+U (25 unit burst on every 3rd telemetry start) = 1/10 + ((25+2+2)/3 + 1)/10 + 1/48 = 1.19
+U above 1 means average demand exceeds capacity, so telemetry must fall behind and the queue policy must count drops.
+U below 1 still does not prove deadlines: the cooperative run misses acquisition while one 25 unit step holds the CPU.

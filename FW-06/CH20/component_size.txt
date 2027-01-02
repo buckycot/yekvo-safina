@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+    252	      0	      0	    252	     fc	meas.o

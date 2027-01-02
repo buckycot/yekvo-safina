@@ -1,0 +1,127 @@
+meas.o:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <op_complete>:
+   0:	00052783          	lw	a5,0(a0)
+   4:	00078463          	beqz	a5,c <.L3>
+			4: R_RISCV_BRANCH	.L3
+   8:	00008067          	ret
+
+0000000c <.L3>:
+   c:	00100793          	li	a5,1
+  10:	00f52023          	sw	a5,0(a0)
+  14:	00452783          	lw	a5,4(a0)
+  18:	00178793          	addi	a5,a5,1
+  1c:	00f52223          	sw	a5,4(a0)
+
+00000020 <.LVL2>:
+  20:	00008067          	ret
+
+00000024 <op_expire>:
+  24:	00052783          	lw	a5,0(a0)
+  28:	00078463          	beqz	a5,30 <.L6>
+			28: R_RISCV_BRANCH	.L6
+  2c:	00008067          	ret
+
+00000030 <.L6>:
+  30:	00200793          	li	a5,2
+  34:	00f52023          	sw	a5,0(a0)
+  38:	00452783          	lw	a5,4(a0)
+  3c:	00178793          	addi	a5,a5,1
+  40:	00f52223          	sw	a5,4(a0)
+
+00000044 <.LBE8>:
+  44:	00008067          	ret
+
+00000048 <meas_report>:
+  48:	fd010113          	addi	sp,sp,-48
+  4c:	02112623          	sw	ra,44(sp)
+  50:	02812423          	sw	s0,40(sp)
+  54:	02912223          	sw	s1,36(sp)
+  58:	03212023          	sw	s2,32(sp)
+  5c:	01312e23          	sw	s3,28(sp)
+  60:	00050493          	mv	s1,a0
+  64:	00058913          	mv	s2,a1
+  68:	00060993          	mv	s3,a2
+  6c:	00068413          	mv	s0,a3
+  70:	00c10593          	addi	a1,sp,12
+
+00000074 <.LVL7>:
+  74:	00000097          	auipc	ra,0x0
+			74: R_RISCV_CALL_PLT	q_peek
+			74: R_RISCV_RELAX	*ABS*
+  78:	000080e7          	jalr	ra # 74 <.LVL7>
+
+0000007c <.LVL8>:
+  7c:	02051063          	bnez	a0,9c <.L12>
+			7c: R_RISCV_BRANCH	.L12
+
+00000080 <.L7>:
+  80:	02c12083          	lw	ra,44(sp)
+  84:	02812403          	lw	s0,40(sp)
+
+00000088 <.LVL9>:
+  88:	02412483          	lw	s1,36(sp)
+
+0000008c <.LVL10>:
+  8c:	02012903          	lw	s2,32(sp)
+
+00000090 <.LVL11>:
+  90:	01c12983          	lw	s3,28(sp)
+
+00000094 <.LVL12>:
+  94:	03010113          	addi	sp,sp,48
+  98:	00008067          	ret
+
+0000009c <.L12>:
+  9c:	00042023          	sw	zero,0(s0)
+  a0:	00042223          	sw	zero,4(s0)
+  a4:	01000713          	li	a4,16
+  a8:	01e00693          	li	a3,30
+  ac:	00c14603          	lbu	a2,12(sp)
+  b0:	00098593          	mv	a1,s3
+  b4:	00090513          	mv	a0,s2
+  b8:	00000097          	auipc	ra,0x0
+			b8: R_RISCV_CALL_PLT	uart_send_timed
+			b8: R_RISCV_RELAX	*ABS*
+  bc:	000080e7          	jalr	ra # b8 <.L12+0x1c>
+
+000000c0 <.LVL14>:
+  c0:	02051063          	bnez	a0,e0 <.L9>
+			c0: R_RISCV_BRANCH	.L9
+  c4:	00040513          	mv	a0,s0
+  c8:	00000097          	auipc	ra,0x0
+			c8: R_RISCV_CALL_PLT	op_complete
+			c8: R_RISCV_RELAX	*ABS*
+  cc:	000080e7          	jalr	ra # c8 <.LVL14+0x8>
+
+000000d0 <.LVL15>:
+  d0:	00048513          	mv	a0,s1
+  d4:	00000097          	auipc	ra,0x0
+			d4: R_RISCV_CALL_PLT	q_pop_consumed
+			d4: R_RISCV_RELAX	*ABS*
+  d8:	000080e7          	jalr	ra # d4 <.LVL15+0x4>
+
+000000dc <.LVL16>:
+  dc:	fa5ff06f          	j	80 <.L7>
+			dc: R_RISCV_JAL	.L7
+
+000000e0 <.L9>:
+  e0:	00040513          	mv	a0,s0
+  e4:	00000097          	auipc	ra,0x0
+			e4: R_RISCV_CALL_PLT	op_expire
+			e4: R_RISCV_RELAX	*ABS*
+  e8:	000080e7          	jalr	ra # e4 <.L9+0x4>
+
+000000ec <.LVL17>:
+  ec:	00048513          	mv	a0,s1
+  f0:	00000097          	auipc	ra,0x0
+			f0: R_RISCV_CALL_PLT	q_drop_front
+			f0: R_RISCV_RELAX	*ABS*
+  f4:	000080e7          	jalr	ra # f0 <.LVL17+0x4>
+
+000000f8 <.LVL18>:
+  f8:	f89ff06f          	j	80 <.L7>
+			f8: R_RISCV_JAL	.L7

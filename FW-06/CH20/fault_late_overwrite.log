@@ -1,0 +1,7 @@
+RESULT c20_demo_normal strong=PASS k=- weak=PASS
+OP after expiry state=2 transitions=1
+OP after late completion state=1 transitions=2
+RESULT c20_terminal strong=FAIL k=1 weak=PASS
+RESULT c20_recovery strong=PASS k=- weak=PASS
+CLAIM Np=5 Nc=4 Nq=0 Nd=1
+RESULT c20_conservation strong=PASS k=- weak=PASS
