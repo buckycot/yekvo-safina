@@ -1,6 +1,8 @@
-t=0 rst_n=0 we=0 d=0 q=0 pin=0
-t=12 rst_n=1 we=0 d=0 q=0 pin=0
-t=22 rst_n=1 we=1 d=1 q=0 pin=0
-t=25 rst_n=1 we=1 d=1 q=1 pin=1
-t=32 rst_n=1 we=0 d=0 q=1 pin=1
-/content/drive/MyDrive/MAGANGHUBLEN/FW-06/CH00/pin.v:18: $finish called at 52 (1s)
+t=0 rst_n=0 bus_we=0 addr=00000000 wdata0=0 we=0 q=0 pin=0
+t=12 rst_n=1 bus_we=0 addr=00000000 wdata0=0 we=0 q=0 pin=0
+t=22 rst_n=1 bus_we=1 addr=00000014 wdata0=1 we=0 q=0 pin=0
+t=32 rst_n=1 bus_we=0 addr=00000000 wdata0=0 we=0 q=0 pin=0
+t=42 rst_n=1 bus_we=1 addr=00000010 wdata0=1 we=1 q=0 pin=0
+t=45 rst_n=1 bus_we=1 addr=00000010 wdata0=1 we=1 q=1 pin=1
+t=52 rst_n=1 bus_we=0 addr=00000000 wdata0=0 we=0 q=1 pin=1
+pin.v:33: $finish called at 72 (1s)

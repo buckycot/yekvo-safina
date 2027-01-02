@@ -1,6 +1,6 @@
 # CH00 Prediction & Meaning Table
 
-Missing links in pin.v starter testbench:
+Missing links in the first pin.v starter testbench (later revision adds a MODEL bus store and address decode; see signal_trace.md):
 - Software operation: MISSING
 - Address decode: MISSING
 - Claim boundary: only hardware strobe/flip-flop/wrapper observation is modeled (MODEL).
